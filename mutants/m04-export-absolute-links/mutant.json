@@ -1,0 +1,8 @@
+{
+  "id": "m04-export-absolute-links",
+  "description": "Markdown 中的附件链接被写成站点绝对路径 /attachments/... 而非同包相对路径。",
+  "expectedFailures": [
+    "附件文件名的空格/括号/#/?/% 百分号编码，Markdown 链接同步使用相对路径"
+  ],
+  "overlay": "overlay"
+}

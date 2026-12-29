@@ -1,0 +1,8 @@
+{
+  "id": "m01-stale-note-index",
+  "description": "编辑笔记标题/正文后没有在同事务内刷新索引，旧关键词仍可命中、新关键词查不到。",
+  "expectedFailures": [
+    "新建/改标题/改正文/删除在同一流程内同步索引"
+  ],
+  "overlay": "overlay"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "m11-tag-filter-no-descendants",
+  "description": "按标签筛选时只返回标签自身的笔记，遗漏全部后代标签关联。",
+  "expectedFailures": [
+    "按标签筛选笔记包含全部后代（list-notes --tag）"
+  ],
+  "overlay": "overlay"
+}

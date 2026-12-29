@@ -1,0 +1,8 @@
+{
+  "id": "m07-migration-no-transaction",
+  "description": "迁移不再包裹在单个事务中，注入故障后留下半成品而非完整回滚到 v1。",
+  "expectedFailures": [
+    "故障注入 before-commit：抛出 MIGRATION_FAULT 并完整回滚为 v1"
+  ],
+  "overlay": "overlay"
+}

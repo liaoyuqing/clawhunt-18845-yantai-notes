@@ -1,0 +1,8 @@
+{
+  "id": "m08-shortcut-search-guard-removed",
+  "description": "搜索框聚焦时的快捷键/命令保护被移除，后台命令可在搜索输入中误触。",
+  "expectedFailures": [
+    "搜索框聚焦时快捷键与菜单点击都不能执行后台命令"
+  ],
+  "overlay": "overlay"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "m05-export-drops-missing-link",
+  "description": "缺失附件引用被静默删除，正文保留不了原 attachment:// 链接。",
+  "expectedFailures": [
+    "缺失附件不丢链：保留 attachment://、导出成功并写入 manifest.missing"
+  ],
+  "overlay": "overlay"
+}

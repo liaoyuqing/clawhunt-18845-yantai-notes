@@ -1,0 +1,8 @@
+{
+  "id": "m03-highlight-unescaped-html",
+  "description": "搜索结果高亮使用未转义的 innerHTML，正文中的 script 标签与 HTML 被注入 DOM。",
+  "expectedFailures": [
+    "高亮按纯文本转义，<script> 字面量不执行也不注入 DOM"
+  ],
+  "overlay": "overlay"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "m02-stale-tag-assignment",
+  "description": "设置笔记标签后未刷新倒排索引，标签检索沿用旧关联。",
+  "expectedFailures": [
+    "设置标签、批量改名/移动后标签索引与查询同步"
+  ],
+  "overlay": "overlay"
+}

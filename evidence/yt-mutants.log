@@ -1,0 +1,45 @@
+===== mutants: 11 found, 106 tests each, parallel=11 =====
+--- [m01-stale-note-index] 编辑笔记标题/正文后没有在同事务内刷新索引，旧关键词仍可命中、新关键词查不到。
+    overlay=overlay expected=新建/改标题/改正文/删除在同一流程内同步索引
+--- [m02-stale-tag-assignment] 设置笔记标签后未刷新倒排索引，标签检索沿用旧关联。
+    overlay=overlay expected=设置标签、批量改名/移动后标签索引与查询同步
+--- [m03-highlight-unescaped-html] 搜索结果高亮使用未转义的 innerHTML，正文中的 script 标签与 HTML 被注入 DOM。
+    overlay=overlay expected=高亮按纯文本转义，<script> 字面量不执行也不注入 DOM
+--- [m04-export-absolute-links] Markdown 中的附件链接被写成站点绝对路径 /attachments/... 而非同包相对路径。
+    overlay=overlay expected=附件文件名的空格/括号/#/?/% 百分号编码，Markdown 链接同步使用相对路径
+--- [m05-export-drops-missing-link] 缺失附件引用被静默删除，正文保留不了原 attachmen<local-path> 链接。
+    overlay=overlay expected=缺失附件不丢链：保留 attachmen<local-path> manifest.missing
+--- [m06-bulk-conflict-accepted] 批量重命名不再把同层重名记为冲突，冲突批次仍尝试写库。
+    overlay=overlay expected=批量重命名冲突（最终重名/已有/非法/不存在）整批不改并列冲突
+--- [m07-migration-no-transaction] 迁移不再包裹在单个事务中，注入故障后留下半成品而非完整回滚到 v1。
+    overlay=overlay expected=故障注入 before-commit：抛出 MIGRATION_FAULT 并完整回滚为 v1
+--- [m08-shortcut-search-guard-removed] 搜索框聚焦时的快捷键/命令保护被移除，后台命令可在搜索输入中误触。
+    overlay=overlay expected=搜索框聚焦时快捷键与菜单点击都不能执行后台命令
+--- [m09-export-mutates-source] 导出过程中把改写后的链接写回源数据库，违反只读契约。
+    overlay=overlay expected=导出只读源库：数据库文件、笔记正文、标签与附件记录前后一致
+--- [m10-move-root-only] 移动标签时只更新当前标签，后代标签的 path/depth 没有一起更新。
+    overlay=overlay expected=move-tag 调整父级后自己与全部后代的 path/depth 一起更新，关联不丢
+--- [m11-tag-filter-no-descendants] 按标签筛选时只返回标签自身的笔记，遗漏全部后代标签关联。
+    overlay=overlay expected=按标签筛选笔记包含全部后代（list-notes --tag）
+    [m04-export-absolute-links] CAUGHT: fail=7 expectedMissed=0 unexpected=6
+      collateral failures: v1.ui.edit-save, search.performance, export.zip.structure-and-manifest, export.zip.reuse-same-content, export.zip.collision-disambiguation, export.zip.missing-attachment
+    [m09-export-mutates-source] CAUGHT: fail=3 expectedMissed=0 unexpected=2
+      collateral failures: search.performance, export.zip.manifest-deterministic
+    [m02-stale-tag-assignment] CAUGHT: fail=2 expectedMissed=0 unexpected=1
+      collateral failures: search.performance
+    [m10-move-root-only] CAUGHT: fail=4 expectedMissed=0 unexpected=3
+      collateral failures: v1.ui.launch-and-title, search.performance, tags.move.validation
+    [m08-shortcut-search-guard-removed] CAUGHT: fail=3 expectedMissed=0 unexpected=2
+      collateral failures: search.performance, menu.disabled-on-search-focus
+    [m03-highlight-unescaped-html] CAUGHT: fail=2 expectedMissed=0 unexpected=1
+      collateral failures: search.performance
+    [m01-stale-note-index] CAUGHT: fail=3 expectedMissed=0 unexpected=2
+      collateral failures: v1.ui.create-delete, search.performance
+    [m05-export-drops-missing-link] CAUGHT: fail=2 expectedMissed=0 unexpected=1
+      collateral failures: search.performance
+    [m06-bulk-conflict-accepted] CAUGHT: fail=5 expectedMissed=0 unexpected=4
+      collateral failures: search.performance, tags.preview.path-mode, tags.preview.no-write, ui.tags.bulk-conflict-disables-apply
+    [m11-tag-filter-no-descendants] CAUGHT: fail=5 expectedMissed=0 unexpected=4
+      collateral failures: search.filters.notebook-tag-descendants, search.performance, tags.move.subtree-and-associations, ui.tags.filter-descendants
+    [m07-migration-no-transaction] CAUGHT: fail=3 expectedMissed=0 unexpected=2
+      collateral failures: search.performance, ui.migrate.failure-hint

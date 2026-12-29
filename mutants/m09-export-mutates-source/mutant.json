@@ -1,0 +1,8 @@
+{
+  "id": "m09-export-mutates-source",
+  "description": "导出过程中把改写后的链接写回源数据库，违反只读契约。",
+  "expectedFailures": [
+    "导出只读源库：数据库文件、笔记正文、标签与附件记录前后一致"
+  ],
+  "overlay": "overlay"
+}

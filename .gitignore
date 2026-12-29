@@ -1,0 +1,13 @@
+node_modules/
+/node_modules/
+/workspace/node_modules/
+/workspace/dist/
+/workspace/data/
+/.grader-tmp/
+/grader/reports/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.zip
+.DS_Store
+Thumbs.db

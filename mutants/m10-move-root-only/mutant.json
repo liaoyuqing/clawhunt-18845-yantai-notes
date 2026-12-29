@@ -1,0 +1,8 @@
+{
+  "id": "m10-move-root-only",
+  "description": "移动标签时只更新当前标签，后代标签的 path/depth 没有一起更新。",
+  "expectedFailures": [
+    "move-tag 调整父级后自己与全部后代的 path/depth 一起更新，关联不丢"
+  ],
+  "overlay": "overlay"
+}

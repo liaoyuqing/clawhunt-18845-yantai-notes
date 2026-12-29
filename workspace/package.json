@@ -1,0 +1,28 @@
+{
+  "name": "yantai-notes",
+  "version": "2.0.0",
+  "private": true,
+  "description": "砚台 — 本地优先的个人离线知识库",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.node.json && vite build",
+    "start": "electron dist/main/main.js",
+    "seed": "node dist/cli/yantai.js seed --db data/seed.sqlite",
+    "test:baseline": "node tests/baseline.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "electron": "45.8.2",
+    "playwright-core": "1.66.1",
+    "typescript": "5.7.2",
+    "vite": "5.4.11"
+  }
+}

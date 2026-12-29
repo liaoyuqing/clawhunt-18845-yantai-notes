@@ -1,0 +1,20 @@
+{
+  "name": "yantai-notes-challenge",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "workspace"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace yantai-notes",
+    "yt:pack": "node tools/yt-pack.mjs",
+    "yt:replay": "node tools/yt-replay.mjs",
+    "yt:grade": "node grader/run-grade.mjs --variant all --ui-concurrency 1",
+    "yt:mutants": "node grader/run-mutants.mjs --mutants-parallel 11 --ui-concurrency 1 --concurrency 2",
+    "yt:rights": "node tools/yt-rights.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "playwright-core": "1.66.1"
+  }
+}

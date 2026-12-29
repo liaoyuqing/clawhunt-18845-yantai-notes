@@ -1,0 +1,8 @@
+{
+  "id": "m06-bulk-conflict-accepted",
+  "description": "批量重命名不再把同层重名记为冲突，冲突批次仍尝试写库。",
+  "expectedFailures": [
+    "批量重命名冲突（最终重名/已有/非法/不存在）整批不改并列冲突"
+  ],
+  "overlay": "overlay"
+}

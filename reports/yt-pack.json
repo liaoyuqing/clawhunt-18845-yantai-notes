@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "tool": "yt-pack",
+  "generatedAt": "2026-12-29T17:47:51.532Z",
+  "counts": {
+    "mutants": 11,
+    "checks": 16
+  },
+  "checks": [
+    {
+      "name": "TASK.md exists",
+      "ok": true,
+      "detail": "public task statement"
+    },
+    {
+      "name": "initial workspace package.json exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "workspace has v1 source tree",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "reference solution overlay exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "equivalent overlay exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "grader entry exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mutant runner exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "independent grader review exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "README exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "code license exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "content license exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "at least 8 complete defect mutants",
+      "ok": true,
+      "detail": "11 mutants; problems: none"
+    },
+    {
+      "name": "no credentials or local absolute paths in repository text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "all repository text uses LF line endings",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "package-lock locks Electron and Playwright",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

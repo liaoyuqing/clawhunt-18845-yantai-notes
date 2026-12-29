@@ -1,0 +1,555 @@
+{
+  "generatedAt": "2026-12-29T17:48:01.279Z",
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "win32",
+    "electron": "45.8.2"
+  },
+  "variants": {
+    "initial": {
+      "expectation": "initial",
+      "expectationMet": true,
+      "infraError": null,
+      "summary": {
+        "total": 106,
+        "pass": 23,
+        "fail": 83,
+        "legacy": {
+          "total": 23,
+          "pass": 23,
+          "fail": 0
+        },
+        "change": {
+          "total": 83,
+          "pass": 0,
+          "fail": 83
+        },
+        "byCategory": {
+          "v1": {
+            "total": 19,
+            "pass": 19,
+            "fail": 0
+          },
+          "search": {
+            "total": 15,
+            "pass": 0,
+            "fail": 15
+          },
+          "ui-search": {
+            "total": 7,
+            "pass": 0,
+            "fail": 7
+          },
+          "tags": {
+            "total": 16,
+            "pass": 0,
+            "fail": 16
+          },
+          "ui-tags": {
+            "total": 5,
+            "pass": 0,
+            "fail": 5
+          },
+          "export": {
+            "total": 12,
+            "pass": 0,
+            "fail": 12
+          },
+          "ui-export": {
+            "total": 2,
+            "pass": 0,
+            "fail": 2
+          },
+          "migration": {
+            "total": 14,
+            "pass": 0,
+            "fail": 14
+          },
+          "ui-migration": {
+            "total": 3,
+            "pass": 0,
+            "fail": 3
+          },
+          "menu": {
+            "total": 9,
+            "pass": 0,
+            "fail": 9
+          },
+          "security": {
+            "total": 4,
+            "pass": 4,
+            "fail": 0
+          }
+        },
+        "failedIds": [
+          "search.empty-query-legacy",
+          "search.whitespace-query-legacy",
+          "search.response-shape",
+          "search.tokenize.cjk-bigram",
+          "search.tokenize.latin-normalize",
+          "search.and-semantics",
+          "search.ranking.title-above-body",
+          "search.matched-fields",
+          "search.filters.notebook-tag-descendants",
+          "search.pagination",
+          "search.persist-across-processes",
+          "search.sync.create-update-delete",
+          "search.sync.tags",
+          "search.rebuild-idempotent",
+          "search.performance",
+          "ui.search.basic-highlight",
+          "ui.search.escape-xss",
+          "ui.search.bigram-fallback",
+          "ui.search.editor-unchanged",
+          "ui.search.empty-restores-list",
+          "ui.search.nfkc-case",
+          "ui.search.and-query",
+          "tags.v1-migrated-flat",
+          "tags.create.tree-and-depth",
+          "tags.create.validation",
+          "tags.move.subtree-and-associations",
+          "tags.move.validation",
+          "tags.list.consistency",
+          "tags.preview.tags-mode",
+          "tags.preview.path-mode",
+          "tags.preview.no-write",
+          "tags.bulk.tags-mode",
+          "tags.bulk.path-mode",
+          "tags.bulk.ancestor-descendant",
+          "tags.bulk.swap",
+          "tags.bulk.conflicts-and-atomic",
+          "tags.bulk.affected-notes-distinct",
+          "tags.filter.descendants-notes",
+          "ui.tags.panel-create",
+          "ui.tags.move",
+          "ui.tags.bulk-preview-apply",
+          "ui.tags.bulk-conflict-disables-apply",
+          "ui.tags.filter-descendants",
+          "export.zip.structure-and-manifest",
+          "export.zip.markdown-format",
+          "export.zip.attachment-links-encoding",
+          "export.zip.reuse-same-content",
+          "export.zip.collision-disambiguation",
+          "export.zip.missing-attachment",
+          "export.zip.only-referenced-and-selected",
+          "export.zip.manifest-deterministic",
+          "export.zip.readonly-source",
+          "export.zip.multiple-notes",
+          "export.zip.requires-note",
+          "export.zip.note-not-found",
+          "ui.export.default-current-and-cancel",
+          "ui.export.multiselect-zip",
+          "migrate.status.v1-no-write",
+          "migrate.status.v2",
+          "migrate.backup.valid-v1",
+          "migrate.success-and-tags",
+          "migrate.data-preserved",
+          "migrate.index-built",
+          "migrate.idempotent",
+          "migrate.fault.before-commit",
+          "migrate.fault.after-tags",
+          "migrate.fault.after-attachments",
+          "migrate.fault.after-index",
+          "migrate.fault.recovery-rerun",
+          "migrate.fault.message-and-backup",
+          "migrate.samples.all",
+          "ui.migrate.v1-auto-banner",
+          "ui.migrate.new-db-seed",
+          "ui.migrate.failure-hint",
+          "menu.structure-and-labels",
+          "menu.accelerators",
+          "menu.default-enabled",
+          "menu.disabled-on-search-focus",
+          "menu.disabled-on-modals",
+          "menu.shortcuts-basic",
+          "menu.shortcut-save",
+          "menu.blocked-in-search",
+          "menu.click-invokes-commands"
+        ]
+      },
+      "durationMs": 255433,
+      "testIds": 106
+    },
+    "reference": {
+      "expectation": "pass",
+      "expectationMet": true,
+      "infraError": null,
+      "summary": {
+        "total": 106,
+        "pass": 106,
+        "fail": 0,
+        "legacy": {
+          "total": 23,
+          "pass": 23,
+          "fail": 0
+        },
+        "change": {
+          "total": 83,
+          "pass": 83,
+          "fail": 0
+        },
+        "byCategory": {
+          "v1": {
+            "total": 19,
+            "pass": 19,
+            "fail": 0
+          },
+          "search": {
+            "total": 15,
+            "pass": 15,
+            "fail": 0
+          },
+          "ui-search": {
+            "total": 7,
+            "pass": 7,
+            "fail": 0
+          },
+          "tags": {
+            "total": 16,
+            "pass": 16,
+            "fail": 0
+          },
+          "ui-tags": {
+            "total": 5,
+            "pass": 5,
+            "fail": 0
+          },
+          "export": {
+            "total": 12,
+            "pass": 12,
+            "fail": 0
+          },
+          "ui-export": {
+            "total": 2,
+            "pass": 2,
+            "fail": 0
+          },
+          "migration": {
+            "total": 14,
+            "pass": 14,
+            "fail": 0
+          },
+          "ui-migration": {
+            "total": 3,
+            "pass": 3,
+            "fail": 0
+          },
+          "menu": {
+            "total": 9,
+            "pass": 9,
+            "fail": 0
+          },
+          "security": {
+            "total": 4,
+            "pass": 4,
+            "fail": 0
+          }
+        },
+        "failedIds": []
+      },
+      "durationMs": 456552,
+      "testIds": 106
+    },
+    "equivalent": {
+      "expectation": "pass",
+      "expectationMet": true,
+      "infraError": null,
+      "summary": {
+        "total": 106,
+        "pass": 106,
+        "fail": 0,
+        "legacy": {
+          "total": 23,
+          "pass": 23,
+          "fail": 0
+        },
+        "change": {
+          "total": 83,
+          "pass": 83,
+          "fail": 0
+        },
+        "byCategory": {
+          "v1": {
+            "total": 19,
+            "pass": 19,
+            "fail": 0
+          },
+          "search": {
+            "total": 15,
+            "pass": 15,
+            "fail": 0
+          },
+          "ui-search": {
+            "total": 7,
+            "pass": 7,
+            "fail": 0
+          },
+          "tags": {
+            "total": 16,
+            "pass": 16,
+            "fail": 0
+          },
+          "ui-tags": {
+            "total": 5,
+            "pass": 5,
+            "fail": 0
+          },
+          "export": {
+            "total": 12,
+            "pass": 12,
+            "fail": 0
+          },
+          "ui-export": {
+            "total": 2,
+            "pass": 2,
+            "fail": 0
+          },
+          "migration": {
+            "total": 14,
+            "pass": 14,
+            "fail": 0
+          },
+          "ui-migration": {
+            "total": 3,
+            "pass": 3,
+            "fail": 0
+          },
+          "menu": {
+            "total": 9,
+            "pass": 9,
+            "fail": 0
+          },
+          "security": {
+            "total": 4,
+            "pass": 4,
+            "fail": 0
+          }
+        },
+        "failedIds": []
+      },
+      "durationMs": 363499,
+      "testIds": 106
+    }
+  },
+  "mutants": {
+    "total": 11,
+    "caught": 11,
+    "missed": 0,
+    "invalid": 0,
+    "buildErrors": 0,
+    "runnerErrors": 0,
+    "fatal": null,
+    "matchingRule": "each expectedFailures entry is a substring matched against failed test names (and test ids); every entry must hit at least one failed test",
+    "tests": [
+      {
+        "id": "m01-stale-note-index",
+        "status": "caught",
+        "failedTests": [
+          "v1.ui.create-delete",
+          "search.sync.create-update-delete",
+          "search.performance"
+        ],
+        "expectedMatches": [
+          {
+            "expected": "新建/改标题/改正文/删除在同一流程内同步索引",
+            "failedTestIds": [
+              "search.sync.create-update-delete"
+            ],
+            "hit": true
+          }
+        ]
+      },
+      {
+        "id": "m02-stale-tag-assignment",
+        "status": "caught",
+        "failedTests": [
+          "search.sync.tags",
+          "search.performance"
+        ],
+        "expectedMatches": [
+          {
+            "expected": "设置标签、批量改名/移动后标签索引与查询同步",
+            "failedTestIds": [
+              "search.sync.tags"
+            ],
+            "hit": true
+          }
+        ]
+      },
+      {
+        "id": "m03-highlight-unescaped-html",
+        "status": "caught",
+        "failedTests": [
+          "search.performance",
+          "ui.search.escape-xss"
+        ],
+        "expectedMatches": [
+          {
+            "expected": "高亮按纯文本转义，<script> 字面量不执行也不注入 DOM",
+            "failedTestIds": [
+              "ui.search.escape-xss"
+            ],
+            "hit": true
+          }
+        ]
+      },
+      {
+        "id": "m04-export-absolute-links",
+        "status": "caught",
+        "failedTests": [
+          "v1.ui.edit-save",
+          "search.performance",
+          "export.zip.structure-and-manifest",
+          "export.zip.attachment-links-encoding",
+          "export.zip.reuse-same-content",
+          "export.zip.collision-disambiguation",
+          "export.zip.missing-attachment"
+        ],
+        "expectedMatches": [
+          {
+            "expected": "附件文件名的空格/括号/#/?/% 百分号编码，Markdown 链接同步使用相对路径",
+            "failedTestIds": [
+              "export.zip.attachment-links-encoding"
+            ],
+            "hit": true
+          }
+        ]
+      },
+      {
+        "id": "m05-export-drops-missing-link",
+        "status": "caught",
+        "failedTests": [
+          "search.performance",
+          "export.zip.missing-attachment"
+        ],
+        "expectedMatches": [
+          {
+            "expected": "缺失附件不丢链：保留 attachmen<local-path> manifest.missing",
+            "failedTestIds": [
+              "export.zip.missing-attachment"
+            ],
+            "hit": true
+          }
+        ]
+      },
+      {
+        "id": "m06-bulk-conflict-accepted",
+        "status": "caught",
+        "failedTests": [
+          "search.performance",
+          "tags.preview.path-mode",
+          "tags.preview.no-write",
+          "tags.bulk.conflicts-and-atomic",
+          "ui.tags.bulk-conflict-disables-apply"
+        ],
+        "expectedMatches": [
+          {
+            "expected": "批量重命名冲突（最终重名/已有/非法/不存在）整批不改并列冲突",
+            "failedTestIds": [
+              "tags.bulk.conflicts-and-atomic"
+            ],
+            "hit": true
+          }
+        ]
+      },
+      {
+        "id": "m07-migration-no-transaction",
+        "status": "caught",
+        "failedTests": [
+          "search.performance",
+          "migrate.fault.before-commit",
+          "ui.migrate.failure-hint"
+        ],
+        "expectedMatches": [
+          {
+            "expected": "故障注入 before-commit：抛出 MIGRATION_FAULT 并完整回滚为 v1",
+            "failedTestIds": [
+              "migrate.fault.before-commit"
+            ],
+            "hit": true
+          }
+        ]
+      },
+      {
+        "id": "m08-shortcut-search-guard-removed",
+        "status": "caught",
+        "failedTests": [
+          "search.performance",
+          "menu.disabled-on-search-focus",
+          "menu.blocked-in-search"
+        ],
+        "expectedMatches": [
+          {
+            "expected": "搜索框聚焦时快捷键与菜单点击都不能执行后台命令",
+            "failedTestIds": [
+              "menu.blocked-in-search"
+            ],
+            "hit": true
+          }
+        ]
+      },
+      {
+        "id": "m09-export-mutates-source",
+        "status": "caught",
+        "failedTests": [
+          "search.performance",
+          "export.zip.manifest-deterministic",
+          "export.zip.readonly-source"
+        ],
+        "expectedMatches": [
+          {
+            "expected": "导出只读源库：数据库文件、笔记正文、标签与附件记录前后一致",
+            "failedTestIds": [
+              "export.zip.readonly-source"
+            ],
+            "hit": true
+          }
+        ]
+      },
+      {
+        "id": "m10-move-root-only",
+        "status": "caught",
+        "failedTests": [
+          "v1.ui.launch-and-title",
+          "search.performance",
+          "tags.move.subtree-and-associations",
+          "tags.move.validation"
+        ],
+        "expectedMatches": [
+          {
+            "expected": "move-tag 调整父级后自己与全部后代的 path/depth 一起更新，关联不丢",
+            "failedTestIds": [
+              "tags.move.subtree-and-associations"
+            ],
+            "hit": true
+          }
+        ]
+      },
+      {
+        "id": "m11-tag-filter-no-descendants",
+        "status": "caught",
+        "failedTests": [
+          "search.filters.notebook-tag-descendants",
+          "search.performance",
+          "tags.move.subtree-and-associations",
+          "tags.filter.descendants-notes",
+          "ui.tags.filter-descendants"
+        ],
+        "expectedMatches": [
+          {
+            "expected": "按标签筛选笔记包含全部后代（list-notes --tag）",
+            "failedTestIds": [
+              "tags.filter.descendants-notes"
+            ],
+            "hit": true
+          }
+        ]
+      }
+    ]
+  },
+  "reports": {
+    "yt-pack": true,
+    "yt-replay": true,
+    "yt-rights": true
+  }
+}

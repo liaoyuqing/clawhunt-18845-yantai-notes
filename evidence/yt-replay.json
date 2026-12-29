@@ -1,0 +1,621 @@
+{
+  "ok": true,
+  "tool": "yt-replay",
+  "generatedAt": "2026-12-29T14:40:45.747Z",
+  "checks": [
+    {
+      "name": "two independent seeds are logically identical",
+      "ok": true
+    },
+    {
+      "name": "seed counts are 3/120/18/30 at schema v1",
+      "ok": true
+    },
+    {
+      "name": "v1 CLI has no v2 commands (search/migrate-status/export-zip)",
+      "ok": true
+    },
+    {
+      "name": "initial Electron window shows 120 notes and old search works",
+      "ok": true
+    },
+    {
+      "name": "initial UI has attachment preview and no v2 APIs/banner/tag toggle",
+      "ok": true
+    },
+    {
+      "name": "second Electron run matches the first",
+      "ok": true
+    }
+  ],
+  "runs": [
+    {
+      "label": "a",
+      "logical": {
+        "seed": {
+          "notebooks": 3,
+          "notes": 120,
+          "tags": 18,
+          "attachments": 30,
+          "schemaVersion": 1,
+          "seed": 18845
+        },
+        "info": {
+          "schemaVersion": 1,
+          "notebooks": 3,
+          "notes": 120,
+          "tags": 18,
+          "attachments": 30
+        },
+        "list": {
+          "items": [
+            {
+              "id": 119,
+              "notebookId": 2,
+              "notebookName": "研究札记",
+              "title": "版本控制：草稿（119）",
+              "snippet": "版本控制的草稿：围绕会议与数据库记录可执行的步骤，保留 Markdown 原文。 本条目由固定种子生成，用于离线检索、标签与导出练习。",
+              "updatedAt": "2026-12-01T10:27:00.000Z",
+              "tags": [
+                {
+                  "id": 11,
+                  "name": "会议",
+                  "parentId": null,
+                  "path": "会议",
+                  "depth": 0,
+                  "noteCount": 13
+                },
+                {
+                  "id": 4,
+                  "name": "数据库",
+                  "parentId": null,
+                  "path": "数据库",
+                  "depth": 0,
+                  "noteCount": 15
+                }
+              ]
+            },
+            {
+              "id": 114,
+              "notebookId": 3,
+              "notebookName": "生活手账",
+              "title": "快捷键：实验记录（114）",
+              "snippet": "快捷键的实验记录：围绕产品与工具记录可执行的步骤，保留 Markdown 原文。 本条目由固定种子生成，用于离线检索、标签与导出练习。",
+              "updatedAt": "2026-12-01T10:22:00.000Z",
+              "tags": [
+                {
+                  "id": 6,
+                  "name": "产品",
+                  "parentId": null,
+                  "path": "产品",
+                  "depth": 0,
+                  "noteCount": 13
+                },
+                {
+                  "id": 15,
+                  "name": "工具",
+                  "parentId": null,
+                  "path": "工具",
+                  "depth": 0,
+                  "noteCount": 13
+                }
+              ]
+            },
+            {
+              "id": 118,
+              "notebookId": 1,
+              "notebookName": "工作台",
+              "title": "界面细节：周计划（118）",
+              "snippet": "界面细节的周计划：围绕项目与旅行记录可执行的步骤，保留 Markdown 原文。 本条目由固定种子生成，用于离线检索、标签与导出练习。",
+              "updatedAt": "2026-12-01T10:19:00.000Z",
+              "tags": [
+                {
+                  "id": 17,
+                  "name": "旅行",
+                  "parentId": null,
+                  "path": "旅行",
+                  "depth": 0,
+                  "noteCount": 13
+                },
+                {
+                  "id": 10,
+                  "name": "项目",
+                  "parentId": null,
+                  "path": "项目",
+                  "depth": 0,
+                  "noteCount": 14
+                }
+              ]
+            },
+            {
+              "id": 109,
+              "notebookId": 1,
+              "notebookName": "工作台",
+              "title": "渲染进程：草稿（109）",
+              "snippet": "渲染进程的草稿：围绕技术与写作记录可执行的步骤，保留 Markdown 原文。 本条目由固定种子生成，用于离线检索、标签与导出练习。",
+              "updatedAt": "2026-12-01T10:17:00.000Z",
+              "tags": [
+                {
+                  "id": 8,
+                  "name": "写作",
+                  "parentId": null,
+                  "path": "写作",
+                  "depth": 0,
+                  "noteCount": 14
+                },
+                {
+                  "id": 1,
+                  "name": "技术",
+                  "parentId": null,
+                  "path": "技术",
+                  "depth": 0,
+                  "noteCount": 13
+                }
+              ]
+            },
+            {
+              "id": 113,
+              "notebookId": 2,
+              "notebookName": "研究札记",
+              "title": "标签体系：问题清单（113）",
+              "snippet": "标签体系的问题清单：围绕设计与项目记录可执行的步骤，保留 Markdown 原文。 本条目由固定种子生成，用于离线检索、标签与导出练习。",
+              "updatedAt": "2026-12-01T10:14:00.000Z",
+              "tags": [
+                {
+                  "id": 5,
+                  "name": "设计",
+                  "parentId": null,
+                  "path": "设计",
+                  "depth": 0,
+                  "noteCount": 12
+                },
+                {
+                  "id": 10,
+                  "name": "项目",
+                  "parentId": null,
+                  "path": "项目",
+                  "depth": 0,
+                  "noteCount": 14
+                }
+              ]
+            }
+          ],
+          "total": 120,
+          "limit": 5,
+          "offset": 0,
+          "hasMore": true
+        },
+        "tags": [
+          [
+            6,
+            "产品",
+            13
+          ],
+          [
+            11,
+            "会议",
+            13
+          ],
+          [
+            18,
+            "健康",
+            12
+          ],
+          [
+            8,
+            "写作",
+            14
+          ],
+          [
+            2,
+            "前端",
+            15
+          ],
+          [
+            3,
+            "后端",
+            12
+          ],
+          [
+            13,
+            "复盘",
+            13
+          ],
+          [
+            14,
+            "学习",
+            12
+          ],
+          [
+            15,
+            "工具",
+            13
+          ],
+          [
+            1,
+            "技术",
+            13
+          ],
+          [
+            4,
+            "数据库",
+            15
+          ],
+          [
+            17,
+            "旅行",
+            13
+          ],
+          [
+            9,
+            "灵感",
+            14
+          ],
+          [
+            16,
+            "生活",
+            13
+          ],
+          [
+            12,
+            "计划",
+            14
+          ],
+          [
+            5,
+            "设计",
+            12
+          ],
+          [
+            7,
+            "阅读",
+            15
+          ],
+          [
+            10,
+            "项目",
+            14
+          ]
+        ],
+        "note1": {
+          "id": 1,
+          "title": "离线知识库设计",
+          "body": "用倒排索引提升检索速度，知识库内容完全离线，Markdown 原文保持不变。\n\n设计原则：先保证数据不丢，再追求界面顺手。\n\n[01-架构草图 (初稿).svg](attachmen<local-path>",
+          "tags": [
+            1,
+            4
+          ],
+          "attachments": [
+            [
+              1,
+              "01-架构草图 (初稿).svg",
+              190
+            ]
+          ]
+        }
+      },
+      "unsupported": {
+        "search": {
+          "status": 1,
+          "code": "UNKNOWN_COMMAND"
+        },
+        "migrate-status": {
+          "status": 1,
+          "code": "UNKNOWN_COMMAND"
+        },
+        "export-zip": {
+          "status": 1,
+          "code": "UNKNOWN_COMMAND"
+        }
+      },
+      "ui": {
+        "label": "a",
+        "title": "砚台 · 离线知识库",
+        "noteCount": 120,
+        "schemaVersion": 1,
+        "hasSearchApi": "undefined",
+        "hasZipApi": "undefined",
+        "migrationBanner": 0,
+        "tagsToggleButton": 0,
+        "oldSearchHit": 1,
+        "oldBodyHasPhrase": true,
+        "attachmentPreviews": 1
+      },
+      "dbRelative": ".grader-tmp/replay-a/replay.sqlite"
+    },
+    {
+      "label": "b",
+      "logical": {
+        "seed": {
+          "notebooks": 3,
+          "notes": 120,
+          "tags": 18,
+          "attachments": 30,
+          "schemaVersion": 1,
+          "seed": 18845
+        },
+        "info": {
+          "schemaVersion": 1,
+          "notebooks": 3,
+          "notes": 120,
+          "tags": 18,
+          "attachments": 30
+        },
+        "list": {
+          "items": [
+            {
+              "id": 119,
+              "notebookId": 2,
+              "notebookName": "研究札记",
+              "title": "版本控制：草稿（119）",
+              "snippet": "版本控制的草稿：围绕会议与数据库记录可执行的步骤，保留 Markdown 原文。 本条目由固定种子生成，用于离线检索、标签与导出练习。",
+              "updatedAt": "2026-12-01T10:27:00.000Z",
+              "tags": [
+                {
+                  "id": 11,
+                  "name": "会议",
+                  "parentId": null,
+                  "path": "会议",
+                  "depth": 0,
+                  "noteCount": 13
+                },
+                {
+                  "id": 4,
+                  "name": "数据库",
+                  "parentId": null,
+                  "path": "数据库",
+                  "depth": 0,
+                  "noteCount": 15
+                }
+              ]
+            },
+            {
+              "id": 114,
+              "notebookId": 3,
+              "notebookName": "生活手账",
+              "title": "快捷键：实验记录（114）",
+              "snippet": "快捷键的实验记录：围绕产品与工具记录可执行的步骤，保留 Markdown 原文。 本条目由固定种子生成，用于离线检索、标签与导出练习。",
+              "updatedAt": "2026-12-01T10:22:00.000Z",
+              "tags": [
+                {
+                  "id": 6,
+                  "name": "产品",
+                  "parentId": null,
+                  "path": "产品",
+                  "depth": 0,
+                  "noteCount": 13
+                },
+                {
+                  "id": 15,
+                  "name": "工具",
+                  "parentId": null,
+                  "path": "工具",
+                  "depth": 0,
+                  "noteCount": 13
+                }
+              ]
+            },
+            {
+              "id": 118,
+              "notebookId": 1,
+              "notebookName": "工作台",
+              "title": "界面细节：周计划（118）",
+              "snippet": "界面细节的周计划：围绕项目与旅行记录可执行的步骤，保留 Markdown 原文。 本条目由固定种子生成，用于离线检索、标签与导出练习。",
+              "updatedAt": "2026-12-01T10:19:00.000Z",
+              "tags": [
+                {
+                  "id": 17,
+                  "name": "旅行",
+                  "parentId": null,
+                  "path": "旅行",
+                  "depth": 0,
+                  "noteCount": 13
+                },
+                {
+                  "id": 10,
+                  "name": "项目",
+                  "parentId": null,
+                  "path": "项目",
+                  "depth": 0,
+                  "noteCount": 14
+                }
+              ]
+            },
+            {
+              "id": 109,
+              "notebookId": 1,
+              "notebookName": "工作台",
+              "title": "渲染进程：草稿（109）",
+              "snippet": "渲染进程的草稿：围绕技术与写作记录可执行的步骤，保留 Markdown 原文。 本条目由固定种子生成，用于离线检索、标签与导出练习。",
+              "updatedAt": "2026-12-01T10:17:00.000Z",
+              "tags": [
+                {
+                  "id": 8,
+                  "name": "写作",
+                  "parentId": null,
+                  "path": "写作",
+                  "depth": 0,
+                  "noteCount": 14
+                },
+                {
+                  "id": 1,
+                  "name": "技术",
+                  "parentId": null,
+                  "path": "技术",
+                  "depth": 0,
+                  "noteCount": 13
+                }
+              ]
+            },
+            {
+              "id": 113,
+              "notebookId": 2,
+              "notebookName": "研究札记",
+              "title": "标签体系：问题清单（113）",
+              "snippet": "标签体系的问题清单：围绕设计与项目记录可执行的步骤，保留 Markdown 原文。 本条目由固定种子生成，用于离线检索、标签与导出练习。",
+              "updatedAt": "2026-12-01T10:14:00.000Z",
+              "tags": [
+                {
+                  "id": 5,
+                  "name": "设计",
+                  "parentId": null,
+                  "path": "设计",
+                  "depth": 0,
+                  "noteCount": 12
+                },
+                {
+                  "id": 10,
+                  "name": "项目",
+                  "parentId": null,
+                  "path": "项目",
+                  "depth": 0,
+                  "noteCount": 14
+                }
+              ]
+            }
+          ],
+          "total": 120,
+          "limit": 5,
+          "offset": 0,
+          "hasMore": true
+        },
+        "tags": [
+          [
+            6,
+            "产品",
+            13
+          ],
+          [
+            11,
+            "会议",
+            13
+          ],
+          [
+            18,
+            "健康",
+            12
+          ],
+          [
+            8,
+            "写作",
+            14
+          ],
+          [
+            2,
+            "前端",
+            15
+          ],
+          [
+            3,
+            "后端",
+            12
+          ],
+          [
+            13,
+            "复盘",
+            13
+          ],
+          [
+            14,
+            "学习",
+            12
+          ],
+          [
+            15,
+            "工具",
+            13
+          ],
+          [
+            1,
+            "技术",
+            13
+          ],
+          [
+            4,
+            "数据库",
+            15
+          ],
+          [
+            17,
+            "旅行",
+            13
+          ],
+          [
+            9,
+            "灵感",
+            14
+          ],
+          [
+            16,
+            "生活",
+            13
+          ],
+          [
+            12,
+            "计划",
+            14
+          ],
+          [
+            5,
+            "设计",
+            12
+          ],
+          [
+            7,
+            "阅读",
+            15
+          ],
+          [
+            10,
+            "项目",
+            14
+          ]
+        ],
+        "note1": {
+          "id": 1,
+          "title": "离线知识库设计",
+          "body": "用倒排索引提升检索速度，知识库内容完全离线，Markdown 原文保持不变。\n\n设计原则：先保证数据不丢，再追求界面顺手。\n\n[01-架构草图 (初稿).svg](attachmen<local-path>",
+          "tags": [
+            1,
+            4
+          ],
+          "attachments": [
+            [
+              1,
+              "01-架构草图 (初稿).svg",
+              190
+            ]
+          ]
+        }
+      },
+      "unsupported": {
+        "search": {
+          "status": 1,
+          "code": "UNKNOWN_COMMAND"
+        },
+        "migrate-status": {
+          "status": 1,
+          "code": "UNKNOWN_COMMAND"
+        },
+        "export-zip": {
+          "status": 1,
+          "code": "UNKNOWN_COMMAND"
+        }
+      },
+      "ui": {
+        "label": "b",
+        "title": "砚台 · 离线知识库",
+        "noteCount": 120,
+        "schemaVersion": 1,
+        "hasSearchApi": "undefined",
+        "hasZipApi": "undefined",
+        "migrationBanner": 0,
+        "tagsToggleButton": 0,
+        "oldSearchHit": 1,
+        "oldBodyHasPhrase": true,
+        "attachmentPreviews": 1
+      },
+      "dbRelative": ".grader-tmp/replay-b/replay.sqlite"
+    }
+  ]
+}
