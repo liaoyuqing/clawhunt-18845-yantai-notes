@@ -49,6 +49,17 @@ function attachmentBytes(index: number, ext: string): Buffer {
   return Buffer.from(`# 合成附件 ${index}\n\n这是为离线知识库题包生成的样例内容，可自由改写。\n`, 'utf8');
 }
 
+function perfBody(index: number, tagCount: number): string {
+  const a = (index - 1) % tagCount;
+  const t1 = TAGS[a]; const t2 = TAGS[(a + 1) % tagCount]; const t3 = TAGS[(a + 2) % tagCount];
+  const lines = [
+    `本条目记录第${index}次离线知识库的${t1}与${t2}实践：先用倒排索引建立检索结构，再核对标题标签和正文的权重，确保查询结果可以重复验证。`,
+    `归档过程中保留 Markdown 原文，附件引用写成相对链接，迁移前完成备份并在单个事务里升级结构，遇到故障时整体回滚以免数据丢失。`,
+    `复核时同时检查排序规则与增量更新，保存后立即重新索引，确认旧记录不会残留，新增内容可以被检索到，${t3}标签用于归类。`,
+  ];
+  return lines.join('\n\n');
+}
+
 const NOTEBOOK_SQL = 'INSERT INTO notebooks(id, name, created_at) VALUES (?, ?, ?)';
 
 export function seedDatabase(db: Db, options: SeedOptions = {}): SeedSummary {
@@ -73,7 +84,20 @@ export function seedDatabase(db: Db, options: SeedOptions = {}): SeedSummary {
     for (let i = 0; i < tagCount; i += 1) db.prepare('INSERT INTO tags(id, name) VALUES (?, ?)').run(i + 1, TAGS[i]);
     const insertNote = db.prepare('INSERT INTO notes(id, notebook_id, title, body, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)');
     const insertNoteTag = db.prepare('INSERT OR IGNORE INTO note_tags(note_id, tag_id) VALUES (?, ?)');
+    // TASK §五: the 10,000-note benchmark corpus is ~200 CJK chars with 3 tags per note.
+    // Small databases (default 120, samples) keep the curated/textbook shapes unchanged.
+    const perfCorpus = noteCount >= 1000 && tagCount >= 3;
     for (let i = 1; i <= noteCount; i += 1) {
+      if (perfCorpus) {
+        const subject = SUBJECTS[(i - 1) % SUBJECTS.length];
+        const aspect = ASPECTS[(i - 1) % ASPECTS.length];
+        const created = isoAt(i);
+        const updated = isoAt(i + (i % 5) * 7);
+        insertNote.run(i, 1 + ((i - 1) % 3), `${subject}的${aspect}实践记录（${String(i).padStart(4, '0')}）`, perfBody(i, tagCount), created, updated);
+        const a = (i - 1) % tagCount;
+        for (const tagId of [a + 1, ((a + 1) % tagCount) + 1, ((a + 2) % tagCount) + 1]) insertNoteTag.run(i, tagId);
+        continue;
+      }
       const customNote = custom && i <= CUSTOM_NOTES.length ? CUSTOM_NOTES[i - 1] : null;
       const subject = SUBJECTS[(i - 1 + Math.floor(rng() * 3)) % SUBJECTS.length];
       const aspect = ASPECTS[(i - 1 + Math.floor(rng() * 4)) % ASPECTS.length];

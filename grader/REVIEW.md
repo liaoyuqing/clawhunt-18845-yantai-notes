@@ -162,3 +162,81 @@ highlights/limits 见第 5 节。
 - 缺陷副本报告：`grader/reports/mutants.json`、`grader/reports/mutants.log`、`grader/reports/history/mutants-*.json`。
 - 测试目录：`grader/TEST-CATALOG.md`。
 - 临时副本：`.grader-tmp/`（默认运行后清理，`--keep-tmp` 保留；已写 `.gitignore`）。
+
+## 7. 返修轮 v2（2026-12-31）：独立 verifier 设计复核与修订记录
+
+### 7.1 复核身份与独立边界（如实披露，非人类）
+
+- 复核者 `delivery-18845/verifier-reviewer` 是**独立上下文的 AI 子代理**（由交付代理 delivery-18845 派发），与本轮实现作者、原 grader 作者、原参考解作者不是同一上下文；**不是人类工程师，没有任何人类签章、资质或人类参与**，本文件与 `INDEPENDENT-REVIEW.md` 均不冒充人类工程师签署。
+- 独立边界：复核者只读 `TASK.md`（公开任务契约，SHA-256 `4C8784EC…61D01EC`）与原 106 项 grader 源码（`tests/`、`lib/`、`run-grade.mjs`、`run-mutants.mjs`），只对预构建的 `dist/cli/yantai.js` 做黑盒探针；**未读取任何实现源码**（workspace/src、solution/overlay、equivalent/overlay、mutants 均未读），也未读原 `grader/REVIEW.md`、`TEST-CATALOG.md`、旧 evidence/reports。其会话标识凭证保存在交付工作目录，不写入本仓库。
+- 复核产物：`grader/INDEPENDENT-REVIEW.md`（逐项审计 106 项、23 条发现 F-01…F-23、契约推导与限制清单）、`grader/REVIEW-FINDINGS.json`（机器可读发现清单）。
+
+### 7.2 复核结论摘要
+
+- 106 项 = legacy 23 + change 83；静态判定 pass 65 / gap 11 / weak 30 / over-strict 0；共 23 项发现（high 5 / medium 8 / low 10）。复核总体判定：方向正确、无误杀性过严断言，但有 5 类必须修的缺口/弱断言，不能作为工程师独立复核的替代。
+- 必须修（high）：F-01 性能样本偏轻（10k 笔记每条约 68–97 字符、2 标签，不符 TASK §五约 200 汉字 3 标签）；F-02 `lib/context.mjs` 的 `t.err` 默认不强制失败 JSON 来自 stderr（两分支相同，接受 stdout 错误 JSON）；F-03 `search.sync.tags` 从未调用 move-tag 且未断言查询去重；F-05 菜单禁用态漏测批量重命名/移动标签弹窗与导出进行中；F-07 v1 `save-settings`/主题字号读写与持久化完全漏测。
+- 其余 18 项发现由复核者给出断言加固补丁或记为可接受限制（索引物理清空不可黑盒证明、migrate 单事务阶段到达不可观测、安全白名单无法穷举、原生保存框需 dialog 自动化等），详见 `INDEPENDENT-REVIEW.md` §4。
+
+### 7.3 本轮修订清单（交付代理处置）
+
+| 发现 | 处置 | 修改文件 |
+| --- | --- | --- |
+| F-01 性能样本形态 | 修改 seed 生成：`noteCount>=1000` 的压测语料每条约 200 汉字、3 标签；不改阈值、不放宽断言；`search.performance` 测试在计时前断言样本形态（cjk>=160 且 3 标签）。默认 120 笔记/seedSamples 保持既有关键样例不变。 | `workspace/src/core/seed.ts` |
+| F-02 错误位置 | `t.err` 默认只从 stderr 解析失败 JSON；仅显式 `strictStderr:false` 时才允许 stdout fallback。 | `grader/lib/context.mjs` |
+| F-03a move-tag 同步 | `search.sync.tags` 增加 create-tag → move-tag（含子标签子树的 path/depth）→ search 断言索引同步。 | `grader/tests/search.mjs` |
+| F-03b 查询去重评分 | 实现修复：`searchIndex.ts` 的奖励项改用去重后的 `terms.join(' ')` 而非原始 query 串，使去重等价查询得到相同 ids 与 score；`search.tokenize.cjk-bigram` 断言重复/等价查询与基线完全一致。 | `solution/overlay/src/core/searchIndex.ts`、`equivalent/overlay/src/core/searchIndex.ts`、`grader/tests/search.mjs` |
+| F-03c 去重断言基线 | 复核补丁中 dup/splitQuery 与 `hit1` 比较存在基线过期（hit1 取自新增笔记前，N/df 已变化）；改为新增笔记后先取 `baseline` 并断言与 hit1 ids 一致，再比较 ids+scores。 | `grader/tests/search.mjs` |
+| F-05 四弹窗菜单/按钮禁用 | `menu.disabled-on-modals` 扩展为设置、导出、批量重命名、移动标签四个弹窗（菜单全禁 + 按钮禁用 + 关闭恢复）。导出进行中动态禁用的时序本轮仍记为未覆盖（见 §7.5）。 | `grader/tests/menu.mjs` |
+| F-07 v1 设置 | `v1.settings.get` 扩展为 get/save 回读、新进程持久化、非法主题拒绝且不改库；`v1.ui.settings-modal` 扩展为改主题/字号、保存、重开应用后回读。 | `grader/tests/v1-cli.mjs`、`grader/tests/v1-ui.mjs` |
+| F-04 tags 预览 | 预览 tags 模式补后代 toPath 断言；path 模式补路径旧/新/子孙断言。 | `grader/tests/tags.mjs` |
+| F-08 断言加固 | `ui.tags.bulk-preview-apply` affected 数值精确判断；`v1.ui.create-delete` 断言 120；`v1.ui.attachment-preview` 去掉恒真分支；`ui.search.nfkc-case` snippet 非空。 | `grader/tests/ui-tags.mjs`、`v1-ui.mjs`、`ui-search.mjs` |
+| F-09 export | 跨条目 `noteIds` 精确等于所选笔记集合。 | `grader/tests/export.mjs` |
+| F-13 seed-samples | `v1.seed-samples` 不传 `--count`，测默认 6 份样本。 | `grader/tests/v1-cli.mjs` |
+| F-14 security | 任何 window 值上 `invoke/send/sendSync` 为函数即判失败（不依赖命名关键词）。 | `grader/tests/security.mjs` |
+| 性能（10k） | 实现侧优化索引重建：solution 重建时临时移除索引再批量插入一次性重建；equivalent 先移除 FTS 触发器、批量填 source 后一次 FTS rebuild 再重建触发器；不改阈值。 | `solution/overlay/src/core/searchIndex.ts`、`equivalent/overlay/src/core/searchIndex.ts` |
+| 文档/目录 | 新增独立复核报告与发现清单；README 提及；TEST-CATALOG.md 由 `gen-catalog.mjs` 重新生成（仍 106 项）。 | `grader/INDEPENDENT-REVIEW.md`、`grader/REVIEW-FINDINGS.json`、`grader/TEST-CATALOG.md`、`README.md` |
+
+说明：复核者的 9 个补丁文件（`lib/context.mjs`，`tests/search.mjs`、`tags.mjs`、`ui-tags.mjs`、`v1-ui.mjs`、`ui-search.mjs`、`export.mjs`、`v1-cli.mjs`、`security.mjs`）已按原样合入；F-03b/F-03c/F-05/F-07 及性能优化的补丁由交付代理在复核结论基础上补做，并纳入 §7.4 回归。原 106 项结构与 legacy 回归覆盖保持不变，无测试 id 增删。
+
+### 7.4 v2 实跑结果（全部在本仓库最终树执行，原始日志与 JSON 副本见 `evidence/*-v2.*`）
+
+| 命令 | 变体/范围 | 结果 | 退出码 | 证据 |
+| --- | --- | --- | --- | --- |
+| `node grader/run-grade.mjs --variant all --ui-concurrency 1` | initial / reference / equivalent 全 106 项 | 见 §7.4.1 | 0 | `evidence/grade-{initial,reference,equivalent}-v2.{json,log}`、`grader/reports/grade-*.{json,log}` |
+| `node grader/run-mutants.mjs --mutants-parallel 11 --ui-concurrency 1 --concurrency 2` | 11 份缺陷副本 × 106 项 | 见 §7.4.1 | 见下 | `evidence/yt-mutants-v2.{json,log}` |
+| `npm run yt:pack` / `npm run yt:replay` / `npm run yt:rights` | 题包、重放、来源授权 | 见 §7.4.1 | 见下 | `reports/yt-*.json/.log`、`evidence/yt-*-v2.*` |
+
+#### 7.4.1 v2 实跑数字（2026-12-31，最终树）
+
+| 检查 | 结果 | 生成时间（UTC） |
+| --- | --- | --- |
+| initial 全 106 项 | pass 23 / fail 83；legacy 23/0；change 0/83；expectation=initial met=true；耗时 238.4s | 2026-12-31T12:35:31Z |
+| reference 全 106 项 | pass 106 / fail 0；legacy 23/0；change 83/0；met=true；耗时 396.7s；`search.performance` 22.4s | 2026-12-31T12:39:38Z |
+| equivalent 全 106 项 | pass 106 / fail 0；legacy 23/0；change 83/0；met=true；耗时 369.7s；`search.performance` 5.8s | 2026-12-31T12:46:22Z |
+| `yt:mutants`（11 并行 × 每份 106 项） | total=11 caught=11 missed=0 buildErrors=0 runnerErrors=0 fatal=null；每份 testCount=106、missedExpectedFailures=0 | 2026-12-31T12:52:52Z |
+| `yt:pack` | ok=true；16 checks 全过；mutants=11 | 2026-12-31T13:36:22Z |
+| `yt:replay` | ok=true；6/6 checks；两次独立 Electron 启动一致 | 2026-12-31T13:36:50Z |
+| `yt:rights` | ok=true | 2026-12-31T13:36:25Z |
+
+`yt:grade` 整体退出码 0（initial/reference/equivalent 三者 expectation 均 met）。v2 缺陷副本逐份命中（命中测试 ID 与附带失败）：
+
+| mutant | 状态 | 失败数 | 命中预期（ID） | 附带失败（collateral） |
+| --- | --- | --- | --- | --- |
+| m01-stale-note-index | caught | 3 | search.sync.create-update-delete | v1.ui.create-delete, search.performance |
+| m02-stale-tag-assignment | caught | 1 | search.sync.tags | — |
+| m03-highlight-unescaped-html | caught | 3 | ui.search.escape-xss | search.performance, tags.move.validation |
+| m04-export-absolute-links | caught | 6 | export.zip.attachment-links-encoding | tags.move.validation, export.zip.structure-and-manifest, export.zip.reuse-same-content, export.zip.collision-disambiguation, export.zip.missing-attachment |
+| m05-export-drops-missing-link | caught | 1 | export.zip.missing-attachment | — |
+| m06-bulk-conflict-accepted | caught | 5 | tags.bulk.conflicts-and-atomic | tags.preview.path-mode, tags.preview.no-write, ui.tags.bulk-conflict-disables-apply, ui.tags.filter-descendants |
+| m07-migration-no-transaction | caught | 3 | migrate.fault.before-commit | search.performance, ui.migrate.failure-hint |
+| m08-shortcut-search-guard-removed | caught | 2 | menu.blocked-in-search | menu.disabled-on-search-focus |
+| m09-export-mutates-source | caught | 3 | export.zip.readonly-source | search.performance, export.zip.manifest-deterministic |
+| m10-move-root-only | caught | 3 | tags.move.subtree-and-associations | search.performance, tags.move.validation |
+| m11-tag-filter-no-descendants | caught | 5 | tags.filter.descendants-notes | search.filters.notebook-tag-descendants, tags.move.subtree-and-associations, tags.bulk.conflicts-and-atomic, ui.tags.filter-descendants |
+
+说明：`yt:mutants` 以 `--mutants-parallel 11` 并行构建 11 份副本，共享主机负载下多份副本的 `search.performance` 以及个别与缺陷无直接关系的用例会作为附带失败出现；判定规则只要求每份 mutant 的 expectedFailures 全部命中（本表“命中预期（ID）”列），附带失败不否决 caught，与 v1 的判定口径一致。v2 另有两次定向复跑确认：在 `m03`/`m04` 叠加 solution 覆盖层单独运行 `tags.move.validation` 均 PASS，`m10` 因仅移动根标签导致该校验用例真实失败，属缺陷语义的直接后果。
+### 7.5 仍存限制与未覆盖（如实披露）
+
+- 独立复核者是 AI 子代理，不是人类工程师；平台 AC3 明确要求“工程师独立设计复核并依据任务约定重新推导预期结果”。本轮已按可执行方式组织独立上下文 AI 复核并逐项核对功能与回归用例、期望值、性能与交互要求，但**仍缺由人类工程师本人完成/签署的复核环节**；本仓库不伪造签名、资质或人类参与声明，该缺口如实留给主会话判定。
+- 导出进行中（`exporting`）动态全禁用状态、原生系统保存框打开/取消、OS 级物理鼠标菜单点击与 OS 加速键分发、索引物理清空与迁移单事务阶段到达等黑盒不可观测项，本轮未补自动化（沿用复核报告可接受限制清单）。
+- 性能测试仍依赖共享主机负载，阈值沿用 40s/4s/4s，只记录实测毫秒，不做内存/磁盘占用或严格分位数断言。

@@ -139,7 +139,7 @@ export const tests = [
   },
   {
     id: 'menu.disabled-on-modals',
-    name: '设置与导出弹窗打开时五个命令菜单与按钮都禁用，关闭后恢复',
+    name: '设置、导出、批量重命名、移动标签弹窗打开时五个命令菜单与按钮都禁用，关闭后恢复',
     category: 'menu',
     ui: true,
     async run(t) {
@@ -149,23 +149,48 @@ export const tests = [
         await page.locator(TITLE).click();
         const allDisabled = { 'cmd-new': false, 'cmd-save': false, 'cmd-focusSearch': false, 'cmd-export': false, 'cmd-toggleTags': false };
         const allEnabled = { 'cmd-new': true, 'cmd-save': true, 'cmd-focusSearch': true, 'cmd-export': true, 'cmd-toggleTags': true };
+        const BUTTONS = ['new-note-button', 'save-button', 'export-button', 'toggle-tags-button'];
+        const assertButtonsDisabled = async (label) => {
+          for (const id of BUTTONS) assertEqual(await isDisabled(page.locator(`[data-testid="${id}"]`).first()), true, `button ${id} disabled in ${label}`);
+        };
+        const assertRestored = async (label) => { await assertMenuState(t, app, allEnabled, `commands restored after ${label} closes`); };
+        // 1) settings modal
         await page.locator('[data-testid="settings-button"]').first().click();
         await page.locator('[data-testid="settings-modal"]').waitFor({ state: 'visible', timeout: 8000 });
         await assertMenuState(t, app, allDisabled, 'all commands disabled while settings modal is open');
-        for (const id of ['new-note-button', 'save-button', 'export-button', 'toggle-tags-button']) {
-          assertEqual(await isDisabled(page.locator(`[data-testid="${id}"]`).first()), true, `button ${id} disabled in settings modal`);
-        }
+        await assertButtonsDisabled('settings modal');
         await closeModal(page, 'settings-modal');
-        await assertMenuState(t, app, allEnabled, 'commands restored after settings modal closes');
+        await assertRestored('settings modal');
+        // 2) export modal
         await page.locator('[data-testid="export-button"]').first().click();
         await page.locator('[data-testid="export-modal"]').waitFor({ state: 'visible', timeout: 8000 });
         await assertMenuState(t, app, allDisabled, 'all commands disabled while export modal is open');
-        for (const id of ['new-note-button', 'save-button', 'export-button', 'toggle-tags-button']) {
-          assertEqual(await isDisabled(page.locator(`[data-testid="${id}"]`).first()), true, `button ${id} disabled in export modal`);
-        }
+        await assertButtonsDisabled('export modal');
         await page.locator('[data-testid="export-cancel"]').first().click();
         await page.locator('[data-testid="export-modal"]').waitFor({ state: 'hidden', timeout: 8000 });
-        await assertMenuState(t, app, allEnabled, 'commands restored after export modal closes');
+        await assertRestored('export modal');
+        // 3) bulk rename modal (change 5.4: every modal disables the five commands)
+        const tagPanel = page.locator('[data-testid="tag-panel"]').first();
+        if (!(await tagPanel.isVisible().catch(() => false))) {
+          await page.locator('[data-testid="toggle-tags-button"]').first().click();
+          await tagPanel.waitFor({ state: 'visible', timeout: 8000 });
+        }
+        await page.locator('[data-testid="tag-checkbox-1"]').first().check();
+        await page.locator('[data-testid="bulk-rename-open"]').first().click();
+        await page.locator('[data-testid="bulk-rename-modal"]').waitFor({ state: 'visible', timeout: 8000 });
+        await assertMenuState(t, app, allDisabled, 'all commands disabled while bulk rename modal is open');
+        await assertButtonsDisabled('bulk rename modal');
+        await page.locator('[data-testid="bulk-cancel"]').first().click();
+        await page.locator('[data-testid="bulk-rename-modal"]').waitFor({ state: 'hidden', timeout: 8000 });
+        await assertRestored('bulk rename modal');
+        // 4) move tag modal
+        await page.locator('[data-testid="tag-move-button-1"]').first().click();
+        await page.locator('[data-testid="tag-move-modal"]').waitFor({ state: 'visible', timeout: 8000 });
+        await assertMenuState(t, app, allDisabled, 'all commands disabled while tag move modal is open');
+        await assertButtonsDisabled('tag move modal');
+        await page.locator('[data-testid="tag-move-modal"] button').filter({ hasText: '取消' }).first().click();
+        await page.locator('[data-testid="tag-move-modal"]').waitFor({ state: 'hidden', timeout: 8000 });
+        await assertRestored('tag move modal');
       });
     },
   },

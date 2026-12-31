@@ -100,7 +100,7 @@ export const tests = [
           return result.code !== 0;
         }, { timeout: 15000, label: 'deleted note rejected by get-note' });
       });
-      assert((await getInfo(t)).notes <= 120, 'note count returns to the seeded baseline after delete');
+      assertEqual(Number((await getInfo(t)).notes), 120, 'note count returns to the seeded baseline after delete');
     },
   },
   {
@@ -154,13 +154,13 @@ export const tests = [
           const media = [...el.querySelectorAll('img,iframe,object,embed,a')].map((n) => n.getAttribute('src') || n.getAttribute('href') || n.getAttribute('data') || '').join(' ');
           return `${el.textContent ?? ''} ${attrs} ${media}`;
         });
-        assert(details.includes(name) || details.includes(content) || /data:|blob:|https?:|attachment/i.test(details), `attachment preview should surface the attachment name/content or a media source, got: ${truncate(details, 300)}`);
+        assert(details.includes(name) || details.includes(content) || /data:|blob:|https?:/i.test(details), `attachment preview should surface the attachment name/content or a media source, got: ${truncate(details, 300)}`);
       });
     },
   },
   {
     id: 'v1.ui.settings-modal',
-    name: 'Electron 设置弹窗可打开并关闭',
+    name: 'Electron 设置弹窗可打开、修改主题与字号并保存生效，重新打开仍持久',
     category: 'v1',
     legacy: true,
     ui: true,
@@ -172,8 +172,25 @@ export const tests = [
         await page.locator('[data-testid="settings-modal"]').waitFor({ state: 'visible', timeout: 8000 });
         const controls = await page.locator('[data-testid="settings-modal"] select, [data-testid="settings-modal"] input, [data-testid="settings-modal"] button').count();
         assert(controls > 0, 'settings modal should expose usable controls');
-        await closeModal(page, 'settings-modal');
-        assertEqual(await page.locator('[data-testid="settings-modal"]').isVisible().catch(() => false), false, 'settings modal must be closed');
+        await page.locator('[data-testid="settings-theme"]').first().selectOption('dark');
+        await page.locator('[data-testid="settings-font-size"]').first().evaluate((el) => {
+          const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')?.set;
+          setter.call(el, '20');
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        await t.waitFor(async () => String(await page.locator('[data-testid="settings-font-size"]').first().inputValue()) === '20', { timeout: 4000, label: 'range input moves to 20' });
+        await page.locator('[data-testid="settings-save"]').first().click();
+        await page.locator('[data-testid="settings-modal"]').waitFor({ state: 'hidden', timeout: 8000 });
+        // The saved values must survive a fresh app launch (persisted settings).
+        await t.withApp(async ({ page: p2 }) => {
+          await p2.locator('[data-testid="settings-button"]').first().click();
+          await p2.locator('[data-testid="settings-modal"]').waitFor({ state: 'visible', timeout: 8000 });
+          await t.waitFor(async () => (await p2.locator('[data-testid="settings-theme"]').first().inputValue().catch(() => '')) === 'dark', { timeout: 8000, label: 'saved theme dark persists after relaunch' });
+          assertEqual(String(await p2.locator('[data-testid="settings-font-size"]').first().inputValue()), '20', 'saved fontSize persists after relaunch');
+          await closeModal(p2, 'settings-modal');
+          assertEqual(await p2.locator('[data-testid="settings-modal"]').isVisible().catch(() => false), false, 'settings modal must be closed');
+        });
       });
     },
   },

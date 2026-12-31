@@ -16,7 +16,7 @@ Generated from grader/tests/index.mjs; run `node grader/run-grade.mjs --list` fo
 - `v1.tags.seed-list` — list-tags 返回 18 个旧标签且稳定排序 *(legacy)*
 - `v1.attachments.import-get` — import-attachment 与 get-note 附件内容往返 *(legacy)*
 - `v1.export-md.single` — export-md 单篇导出保持旧行为与字面量正文 *(legacy)*
-- `v1.settings.get` — get-settings 继续可用 *(legacy)*
+- `v1.settings.get` — get-settings / save-settings 读写主题与字号并跨进程持久 *(legacy)*
 - `v1.cli.error-contract` — CLI 失败时 stderr JSON、非零退出与常见错误码 *(legacy)*
 - `v1.seed-samples` — seed-samples 默认生成 6 份不同的 v1 小样本 *(legacy)*
 - `v1.ui.launch-and-title` — 真实 Electron 窗口启动、固定标题与旧笔记列表 **[Electron UI]** *(legacy)*
@@ -24,7 +24,7 @@ Generated from grader/tests/index.mjs; run `node grader/run-grade.mjs --list` fo
 - `v1.ui.create-delete` — Electron 中新建笔记、保存、搜索并删除 **[Electron UI]** *(legacy)*
 - `v1.ui.tag-filter` — Electron 标签面板按旧标签筛选笔记 **[Electron UI]** *(legacy)*
 - `v1.ui.attachment-preview` — Electron attachment-preview-<id> 预览导入的附件 **[Electron UI]** *(legacy)*
-- `v1.ui.settings-modal` — Electron 设置弹窗可打开并关闭 **[Electron UI]** *(legacy)*
+- `v1.ui.settings-modal` — Electron 设置弹窗可打开、修改主题与字号并保存生效，重新打开仍持久 **[Electron UI]** *(legacy)*
 
 ## search (15)
 
@@ -130,7 +130,7 @@ Generated from grader/tests/index.mjs; run `node grader/run-grade.mjs --list` fo
 - `menu.accelerators` — 五个命令菜单项的加速键与固定 id 一致 **[Electron UI]**
 - `menu.default-enabled` — 无上下文限制时五个命令默认可用 **[Electron UI]**
 - `menu.disabled-on-search-focus` — 焦点在搜索框时四个后台命令菜单与按钮禁用，focusSearch 可用，失焦恢复 **[Electron UI]**
-- `menu.disabled-on-modals` — 设置与导出弹窗打开时五个命令菜单与按钮都禁用，关闭后恢复 **[Electron UI]**
+- `menu.disabled-on-modals` — 设置、导出、批量重命名、移动标签弹窗打开时五个命令菜单与按钮都禁用，关闭后恢复 **[Electron UI]**
 - `menu.shortcuts-basic` — Ctrl+K 聚焦搜索、Ctrl+Shift+T 切换标签面板、Ctrl+E 打开导出、Ctrl+N 新建（仅一次） **[Electron UI]**
 - `menu.shortcut-save` — Ctrl+S 保存当前编辑内容到数据库 **[Electron UI]**
 - `menu.blocked-in-search` — 搜索框聚焦时快捷键与菜单点击都不能执行后台命令 **[Electron UI]**

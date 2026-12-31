@@ -2,7 +2,7 @@
 
 本仓库是面向 AI 模型训练与评测的原创题包：`workspace/` 给出可运行的 Electron 桌面端 v1，候选需在保留旧功能的前提下完成五项需求变更（倒排检索与高亮、标签层级与批量重命名、Markdown ZIP 导出、SQLite 迁移兼容、原生菜单与快捷键）。完整公开契约见 [`TASK.md`](TASK.md)。
 
-产物四件套齐全：任务说明、初始 workspace、参考解（及等价解）、独立验收套件。验收套件由只读取公开 `TASK.md` 的独立上下文 AI 子代理设计（非人类工程师），隔离声明、覆盖矩阵与限制见 [`grader/REVIEW.md`](grader/REVIEW.md)。
+产物四件套齐全：任务说明、初始 workspace、参考解（及等价解）、独立验收套件。验收套件由只读取公开 `TASK.md` 的独立上下文 AI 子代理设计（非人类工程师），隔离声明、覆盖矩阵与限制见 [`grader/REVIEW.md`](grader/REVIEW.md)。2026-12-31 返修轮（v2）另由另一名独立上下文 AI 子代理复核对 106 项 eval 逐项复核，报告见 [`grader/INDEPENDENT-REVIEW.md`](grader/INDEPENDENT-REVIEW.md)（机器可读 [`grader/REVIEW-FINDINGS.json`](grader/REVIEW-FINDINGS.json)）；复核者与实现作者/原 grader 作者不同上下文，未读实现源码，非人类工程师署名。
 
 ## 目录
 

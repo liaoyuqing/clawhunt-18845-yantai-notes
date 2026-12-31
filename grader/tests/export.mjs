@@ -292,7 +292,8 @@ export const tests = [
       assertEqual(result.noteCount, 1, 'noteCount');
       assertEqual(manifest.missing.length, 0, 'no missing');
       const crossEntry = manifest.attachments.find((x) => Number(x.id) === Number(cross.id));
-      assert(crossEntry.noteIds.map(Number).includes(selected), 'cross-note attachment noteIds lists the referencing selected note');
+      assertEqual([...new Set(crossEntry.noteIds.map(Number))].sort((x, y) => x - y).join(','), String(selected), 'cross-note attachment noteIds lists exactly the selected referencing notes');
+      assert(!crossEntry.noteIds.map(Number).includes(other), 'unselected referencing note must not be listed in noteIds');
       assert(files.includes(crossEntry.file), 'cross-note attachment file copied');
     },
   },

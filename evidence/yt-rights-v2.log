@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "tool": "yt-rights",
+  "generatedAt": "2026-12-31T13:36:25.986Z",
+  "checks": [
+    {
+      "name": "provenance document present",
+      "ok": true,
+      "detail": "rights/PROVENANCE.md"
+    },
+    {
+      "name": "MIT code license present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CC BY 4.0 content license present",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance covers origin and AI training/rewrite permission",
+      "ok": true,
+      "detail": "synthetic origin and license scope"
+    },
+    {
+      "name": "provenance declares no real personal data or credentials",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "provenance lists runtime and build dependencies",
+      "ok": true,
+      "detail": "dependency inventory"
+    },
+    {
+      "name": "seed fixture provenance recorded",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

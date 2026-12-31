@@ -245,6 +245,7 @@ export const tests = [
       assertEqual([...new Set(preview.noteIds.map(Number))].sort((x, y) => x - y).join(','), [n1, n2, n3].sort((x, y) => x - y).join(','), 'preview.noteIds must be the distinct affected notes');
       const change = changeEntry(preview, '预览旧');
       assertEqual(change.toPath, '预览新', 'preview change toPath');
+      assertEqual(changeEntry(preview, '预览旧/预览子').toPath, '预览新/预览子', 'preview lists descendant toPath');
       assert(Array.isArray(preview.conflicts) && preview.conflicts.length === 0, 'valid preview must report no conflicts');
       const again = await previewBulk(t, db, { mode: 'tags', items: [{ tagId: parent.id, newName: '预览新' }] });
       assertEqual(JSON.stringify(again), JSON.stringify(preview), 'preview must be deterministic and side-effect free');
@@ -269,6 +270,7 @@ export const tests = [
       assertEqual(preview.affectedNotes, 2, 'path preview affectedNotes (descendant tags included)');
       const change = changeEntry(preview, '路径旧/路径子');
       assertEqual(change.toPath, '路径旧/路径新', 'path preview toPath');
+      assertEqual(changeEntry(preview, '路径旧/路径子/路径孙').toPath, '路径旧/路径新/路径孙', 'path preview lists descendant change');
       assertEqual([...new Set(preview.noteIds.map(Number))].sort((x, y) => x - y).join(','), [n1, n2].sort((x, y) => x - y).join(','), 'path preview noteIds');
       assert(Array.isArray(preview.conflicts) && preview.conflicts.length === 0, 'valid path preview conflicts empty');
       const tags = await listTags(t, db);

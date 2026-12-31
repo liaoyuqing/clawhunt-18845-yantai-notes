@@ -1,0 +1,341 @@
+===== variant: initial (106 tests) =====
+node v22.22.2 | win32-x64 | electron: <repo>\node_modules\electron\dist\electron.exe
+workspace: <repo>\workspace | overlays: (none) | only: (all)
+build ok ($ npm run build (exit 0, 7013ms))
+[initial] PASS v1.seed.defaults (1061ms)
+[initial] PASS v1.info.counts-and-schema (2181ms)
+[initial] PASS v1.seed.nonempty-error (3263ms)
+[initial] PASS v1.list-notes.legacy-paging (3435ms)
+[initial] PASS v1.notes.get-note (5248ms)
+[initial] PASS v1.tags.seed-list (4286ms)
+[initial] PASS v1.export-md.single (3769ms)
+[initial] PASS v1.list-notes.tag-filter (8028ms)
+[initial] PASS v1.attachments.import-get (6322ms)
+[initial] FAIL search.empty-query-legacy (1781ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.empty-query-legacy\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.empty-query-legacy\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:35568) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] PASS v1.settings.get (5933ms)
+[initial] FAIL search.whitespace-query-legacy (1926ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.whitespace-query-legacy\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.whitespace-query-legacy\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:36160) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL search.tokenize.cjk-bigram (1983ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.tokenize.cjk-bigram\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.tokenize.cjk-bigram\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:18696) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] PASS v1.cli.error-contract (7325ms)
+[initial] FAIL search.response-shape (3079ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.response-shape\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.response-shape\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:22680) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL search.tokenize.latin-normalize (3126ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.tokenize.latin-normalize\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.tokenize.latin-normalize\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:33848) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL search.and-semantics (2565ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.and-semantics\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.and-semantics\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:34868) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL search.ranking.title-above-body (2211ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.ranking.title-above-body\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.ranking.title-above-body\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:29880) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL search.matched-fields (2203ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.matched-fields\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.matched-fields\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:33116) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL search.filters.notebook-tag-descendants (2075ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.filters.notebook-tag-descendants\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.filters.notebook-tag-descendants\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:33476) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] PASS v1.notes.create-update-delete (17056ms)
+[initial] FAIL search.pagination (2156ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.pagination\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.pagination\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:32592) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] PASS v1.seed-samples (10856ms)
+[initial] FAIL search.persist-across-processes (2253ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.persist-across-processes\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.persist-across-processes\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:33256) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL search.sync.create-update-delete (2290ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.sync.create-update-delete\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.sync.create-update-delete\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:19992) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL search.sync.tags (2301ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.sync.tags\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.sync.tags\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:33624) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.create.tree-and-depth (1204ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.create.tree-and-depth\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.create.tree-and-depth\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:34708) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL search.rebuild-idempotent (2327ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.rebuild-idempotent\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.rebuild-idempotent\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:31244) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.move.subtree-and-associations (1308ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.move.subtree-and-associations\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.move.subtree-and-associations\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:35068) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.v1-migrated-flat (2006ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.v1-migrated-flat\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.v1-migrated-flat\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:8532) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.move.validation (1299ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.move.validation\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.move.validation\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:31720) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.create.validation (2212ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.create.validation\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.create.validation\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:36008) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.preview.tags-mode (1609ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.preview.tags-mode\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.preview.tags-mode\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:37688) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.list.consistency (1895ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.list.consistency\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.list.consistency\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:34068) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.preview.path-mode (1736ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.preview.path-mode\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.preview.path-mode\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:6820) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.preview.no-write (1759ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.preview.no-write\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.preview.no-write\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:26092) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.bulk.path-mode (1895ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.bulk.path-mode\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.bulk.path-mode\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:24872) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.bulk.swap (1598ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.bulk.swap\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.bulk.swap\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:4420) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.bulk.tags-mode (2630ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.bulk.tags-mode\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.bulk.tags-mode\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:13776) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.bulk.affected-notes-distinct (1803ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.bulk.affected-notes-distinct\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.bulk.affected-notes-distinct\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:35360) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.bulk.ancestor-descendant (2660ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.bulk.ancestor-descendant\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.bulk.ancestor-descendant\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:37228) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.filter.descendants-notes (1672ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.filter.descendants-notes\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.filter.descendants-notes\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:30140) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL tags.bulk.conflicts-and-atomic (2730ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.bulk.conflicts-and-atomic\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\tags.bulk.conflicts-and-atomic\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:22280) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL export.zip.markdown-format (1926ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.markdown-format\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.markdown-format\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:28556) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL export.zip.reuse-same-content (1542ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.reuse-same-content\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.reuse-same-content\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:8644) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL export.zip.structure-and-manifest (2625ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.structure-and-manifest\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.structure-and-manifest\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:34892) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL export.zip.missing-attachment (1602ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.missing-attachment\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.missing-attachment\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:37396) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL export.zip.attachment-links-encoding (2545ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.attachment-links-encoding\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.attachment-links-encoding\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:34512) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL export.zip.only-referenced-and-selected (1470ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.only-referenced-and-selected\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.only-referenced-and-selected\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:26620) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL export.zip.collision-disambiguation (2516ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.collision-disambiguation\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.collision-disambiguation\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:36152) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL export.zip.readonly-source (1911ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.readonly-source\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.readonly-source\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:25648) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL export.zip.requires-note (1697ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.requires-note\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.requires-note\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:32824) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL export.zip.manifest-deterministic (2741ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.manifest-deterministic\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.manifest-deterministic\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:34708) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL export.zip.multiple-notes (2724ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.multiple-notes\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.multiple-notes\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:34732) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL migrate.status.v1-no-write (2293ms) :: CLI migrate-status --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.status.v1-no-write\db\yantai.sqlite failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate-status"}} | (node:35320) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL export.zip.note-not-found (2620ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.note-not-found\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\export.zip.note-not-found\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:24432) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL migrate.success-and-tags (1468ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.success-and-tags\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.success-and-tags\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:31664) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL migrate.status.v2 (2316ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.status.v2\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.status.v2\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:35572) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL migrate.backup.valid-v1 (2530ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.backup.valid-v1\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.backup.valid-v1\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:31688) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL migrate.idempotent (2074ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.idempotent\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.idempotent\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:12268) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL migrate.index-built (2791ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.index-built\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.index-built\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:25892) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL migrate.fault.after-tags (7258ms) :: fault stage after-tags error code: expected "MIGRATION_FAULT", got "UNKNOWN_COMMAND"
+[initial] FAIL migrate.fault.after-attachments (8368ms) :: fault stage after-attachments error code: expected "MIGRATION_FAULT", got "UNKNOWN_COMMAND"
+[initial] FAIL migrate.data-preserved (10059ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.data-preserved\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.data-preserved\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:33008) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL migrate.fault.message-and-backup (1728ms) :: fault code: expected "MIGRATION_FAULT", got "UNKNOWN_COMMAND"
+[initial] FAIL migrate.fault.after-index (8704ms) :: fault stage after-index error code: expected "MIGRATION_FAULT", got "UNKNOWN_COMMAND"
+[initial] FAIL migrate.fault.before-commit (10631ms) :: fault stage before-commit error code: expected "MIGRATION_FAULT", got "UNKNOWN_COMMAND"
+[initial] FAIL migrate.fault.recovery-rerun (9087ms) :: fault code: expected "MIGRATION_FAULT", got "UNKNOWN_COMMAND"
+[initial] FAIL search.performance (1976ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.performance\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\search.performance\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:37180) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL migrate.samples.all (2489ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.samples.all\samples\legacy-v1-sample-1.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\migrate.samples.all\backups\sample-0 failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:26584) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] PASS v1.ui.launch-and-title (5311ms)
+[initial] PASS v1.ui.edit-save (7973ms)
+[initial] PASS v1.ui.create-delete (7751ms)
+[initial] PASS v1.ui.tag-filter (5778ms)
+[initial] PASS v1.ui.attachment-preview (5737ms)
+[initial] PASS v1.ui.settings-modal (12217ms)
+[initial] FAIL ui.search.basic-highlight (828ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.basic-highlight\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.basic-highlight\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:8944) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.search.escape-xss (872ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.escape-xss\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.escape-xss\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:37204) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.search.bigram-fallback (863ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.bigram-fallback\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.bigram-fallback\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:33528) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.search.editor-unchanged (761ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.editor-unchanged\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.editor-unchanged\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:9916) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.search.empty-restores-list (774ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.empty-restores-list\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.empty-restores-list\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:30672) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.search.nfkc-case (709ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.nfkc-case\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.nfkc-case\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:25936) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.search.and-query (707ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.and-query\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.search.and-query\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:34660) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.tags.panel-create (808ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.tags.panel-create\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.tags.panel-create\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:32588) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.tags.move (878ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.tags.move\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.tags.move\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:26372) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.tags.bulk-preview-apply (815ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.tags.bulk-preview-apply\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.tags.bulk-preview-apply\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:2444) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.tags.bulk-conflict-disables-apply (1046ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.tags.bulk-conflict-disables-apply\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.tags.bulk-conflict-disables-apply\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:29220) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.tags.filter-descendants (887ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.tags.filter-descendants\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.tags.filter-descendants\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:36604) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.export.default-current-and-cancel (925ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.export.default-current-and-cancel\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.export.default-current-and-cancel\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:37196) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.export.multiselect-zip (898ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.export.multiselect-zip\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\ui.export.multiselect-zip\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:27672) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL ui.migrate.v1-auto-banner (35582ms) :: page.waitForSelector: Timeout 30000ms exceeded. | Call log: | [2m  - waiting for locator('[data-testid="migration-banner"]') to be visible[22m | 
+[initial] FAIL ui.migrate.new-db-seed (44936ms) :: page.waitForSelector: Timeout 40000ms exceeded. | Call log: | [2m  - waiting for locator('[data-testid="migration-banner"]') to be visible[22m | 
+[initial] FAIL ui.migrate.failure-hint (30840ms) :: failed startup migration still creates the backup first not satisfied within 25000ms
+[initial] FAIL menu.structure-and-labels (1154ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.structure-and-labels\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.structure-and-labels\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:26924) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL menu.accelerators (899ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.accelerators\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.accelerators\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:21992) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL menu.default-enabled (995ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.default-enabled\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.default-enabled\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:34300) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL menu.disabled-on-search-focus (915ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.disabled-on-search-focus\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.disabled-on-search-focus\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:28164) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL menu.disabled-on-modals (746ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.disabled-on-modals\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.disabled-on-modals\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:13200) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL menu.shortcuts-basic (798ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.shortcuts-basic\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.shortcuts-basic\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:23024) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL menu.shortcut-save (776ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.shortcut-save\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.shortcut-save\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:28660) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL menu.blocked-in-search (604ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.blocked-in-search\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.blocked-in-search\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:32536) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] FAIL menu.click-invokes-commands (693ms) :: CLI migrate --db <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.click-invokes-commands\db\yantai.sqlite --backup-dir <repo>\.grader-tmp\initial-1798720531809-f175\cases\cases\menu.click-invokes-commands\backups failed (exit 1, timedOut=false) | stdout:  | stderr: {"ok":false,"error":{"code":"UNKNOWN_COMMAND","message":"unknown command: migrate"}} | (node:37048) ExperimentalWarning: SQLite is an experimental feature and might change at any time | (Use `node --trace-warnings ...` to show where the warning was created) | 
+[initial] PASS security.window-title (4575ms)
+[initial] PASS security.webpreferences (4171ms)
+[initial] PASS security.no-node-globals (4522ms)
+[initial] PASS security.no-arbitrary-ipc (4357ms)
+[initial] summary: total=106 pass=23 fail=83 legacy(pass/fail)=23/0 change(pass/fail)=0/83
+[initial] expectation=initial met=true
+===== variant: reference (106 tests) =====
+node v22.22.2 | win32-x64 | electron: <repo>\node_modules\electron\dist\electron.exe
+workspace: <repo>\workspace | overlays: <repo>\solution\overlay | only: (all)
+build ok ($ npm run build (exit 0, 5972ms))
+[reference] PASS v1.seed.defaults (1209ms)
+[reference] PASS v1.info.counts-and-schema (2098ms)
+[reference] PASS v1.seed.nonempty-error (4299ms)
+[reference] PASS v1.list-notes.legacy-paging (5549ms)
+[reference] PASS v1.tags.seed-list (4249ms)
+[reference] PASS v1.notes.get-note (6488ms)
+[reference] PASS v1.attachments.import-get (5039ms)
+[reference] PASS v1.export-md.single (4509ms)
+[reference] PASS v1.list-notes.tag-filter (9326ms)
+[reference] PASS v1.cli.error-contract (5708ms)
+[reference] PASS v1.settings.get (8210ms)
+[reference] PASS search.whitespace-query-legacy (4353ms)
+[reference] PASS search.empty-query-legacy (5216ms)
+[reference] PASS search.response-shape (3271ms)
+[reference] PASS v1.notes.create-update-delete (17271ms)
+[reference] PASS search.and-semantics (6036ms)
+[reference] PASS search.ranking.title-above-body (6012ms)
+[reference] PASS v1.seed-samples (13650ms)
+[reference] PASS search.tokenize.latin-normalize (10102ms)
+[reference] PASS search.matched-fields (8665ms)
+[reference] PASS search.tokenize.cjk-bigram (11826ms)
+[reference] PASS search.persist-across-processes (8221ms)
+[reference] PASS tags.v1-migrated-flat (3740ms)
+[reference] PASS search.pagination (13639ms)
+[reference] PASS search.rebuild-idempotent (10665ms)
+[reference] PASS search.sync.create-update-delete (15713ms)
+[reference] PASS search.filters.notebook-tag-descendants (22772ms)
+[reference] PASS tags.create.tree-and-depth (12773ms)
+[reference] PASS search.sync.tags (23437ms)
+[reference] PASS tags.create.validation (18597ms)
+[reference] PASS tags.move.subtree-and-associations (18567ms)
+[reference] PASS tags.list.consistency (15309ms)
+[reference] PASS tags.preview.tags-mode (13512ms)
+[reference] PASS tags.preview.path-mode (18169ms)
+[reference] PASS tags.preview.no-write (14724ms)
+[reference] PASS tags.move.validation (28533ms)
+[reference] PASS tags.bulk.tags-mode (17860ms)
+[reference] PASS tags.bulk.path-mode (14564ms)
+[reference] PASS tags.bulk.ancestor-descendant (17294ms)
+[reference] PASS export.zip.markdown-format (4542ms)
+[reference] PASS export.zip.structure-and-manifest (9579ms)
+[reference] PASS tags.bulk.swap (17809ms)
+[reference] PASS tags.bulk.affected-notes-distinct (18303ms)
+[reference] PASS tags.filter.descendants-notes (15810ms)
+[reference] PASS export.zip.reuse-same-content (6087ms)
+[reference] PASS export.zip.attachment-links-encoding (7570ms)
+[reference] PASS export.zip.missing-attachment (5029ms)
+[reference] PASS export.zip.collision-disambiguation (7597ms)
+[reference] PASS export.zip.requires-note (3640ms)
+[reference] PASS tags.bulk.conflicts-and-atomic (29626ms)
+[reference] PASS export.zip.manifest-deterministic (8651ms)
+[reference] PASS export.zip.only-referenced-and-selected (10231ms)
+[reference] PASS export.zip.note-not-found (3457ms)
+[reference] PASS migrate.status.v2 (2985ms)
+[reference] PASS migrate.status.v1-no-write (3637ms)
+[reference] PASS export.zip.multiple-notes (9851ms)
+[reference] PASS migrate.success-and-tags (3857ms)
+[reference] PASS migrate.backup.valid-v1 (5176ms)
+[reference] PASS export.zip.readonly-source (14677ms)
+[reference] PASS migrate.index-built (8472ms)
+[reference] PASS migrate.idempotent (14144ms)
+[reference] PASS migrate.data-preserved (17928ms)
+[reference] PASS migrate.fault.before-commit (18594ms)
+[reference] PASS migrate.fault.message-and-backup (3655ms)
+[reference] PASS migrate.fault.after-tags (18366ms)
+[reference] PASS migrate.fault.after-attachments (17948ms)
+[reference] PASS migrate.fault.after-index (16065ms)
+[reference] PASS migrate.fault.recovery-rerun (13625ms)
+[reference] PASS search.performance (22392ms)
+[reference] PASS migrate.samples.all (21172ms)
+[reference] PASS v1.ui.launch-and-title (4765ms)
+[reference] PASS v1.ui.edit-save (7557ms)
+[reference] PASS v1.ui.create-delete (7993ms)
+[reference] PASS v1.ui.tag-filter (6005ms)
+[reference] PASS v1.ui.attachment-preview (6686ms)
+[reference] PASS v1.ui.settings-modal (12457ms)
+[reference] PASS ui.search.basic-highlight (4839ms)
+[reference] PASS ui.search.escape-xss (4881ms)
+[reference] PASS ui.search.bigram-fallback (4662ms)
+[reference] PASS ui.search.editor-unchanged (5763ms)
+[reference] PASS ui.search.empty-restores-list (5627ms)
+[reference] PASS ui.search.nfkc-case (4559ms)
+[reference] PASS ui.search.and-query (4184ms)
+[reference] PASS ui.tags.panel-create (5390ms)
+[reference] PASS ui.tags.move (6871ms)
+[reference] PASS ui.tags.bulk-preview-apply (6951ms)
+[reference] PASS ui.tags.bulk-conflict-disables-apply (6461ms)
+[reference] PASS ui.tags.filter-descendants (7306ms)
+[reference] PASS ui.export.default-current-and-cancel (5185ms)
+[reference] PASS ui.export.multiselect-zip (6249ms)
+[reference] PASS ui.migrate.v1-auto-banner (7081ms)
+[reference] PASS ui.migrate.new-db-seed (6186ms)
+[reference] PASS ui.migrate.failure-hint (6411ms)
+[reference] PASS menu.structure-and-labels (5268ms)
+[reference] PASS menu.accelerators (5213ms)
+[reference] PASS menu.default-enabled (5721ms)
+[reference] PASS menu.disabled-on-search-focus (6239ms)
+[reference] PASS menu.disabled-on-modals (7891ms)
+[reference] PASS menu.shortcuts-basic (7705ms)
+[reference] PASS menu.shortcut-save (6821ms)
+[reference] PASS menu.blocked-in-search (9671ms)
+[reference] PASS menu.click-invokes-commands (7475ms)
+[reference] PASS security.window-title (4472ms)
+[reference] PASS security.webpreferences (4092ms)
+[reference] PASS security.no-node-globals (4102ms)
+[reference] PASS security.no-arbitrary-ipc (4078ms)
+[reference] summary: total=106 pass=106 fail=0 legacy(pass/fail)=23/0 change(pass/fail)=83/0
+[reference] expectation=pass met=true
+===== variant: equivalent (106 tests) =====
+node v22.22.2 | win32-x64 | electron: <repo>\node_modules\electron\dist\electron.exe
+workspace: <repo>\workspace | overlays: <repo>\equivalent\overlay | only: (all)
+build ok ($ npm run build (exit 0, 8040ms))
+[equivalent] PASS v1.seed.defaults (916ms)
+[equivalent] PASS v1.info.counts-and-schema (1762ms)
+[equivalent] PASS v1.seed.nonempty-error (4201ms)
+[equivalent] PASS v1.tags.seed-list (3791ms)
+[equivalent] PASS v1.list-notes.legacy-paging (5875ms)
+[equivalent] PASS v1.notes.get-note (6483ms)
+[equivalent] PASS v1.attachments.import-get (5056ms)
+[equivalent] PASS v1.list-notes.tag-filter (9523ms)
+[equivalent] PASS v1.export-md.single (5231ms)
+[equivalent] PASS v1.cli.error-contract (5612ms)
+[equivalent] PASS v1.settings.get (7899ms)
+[equivalent] PASS search.response-shape (2387ms)
+[equivalent] PASS search.whitespace-query-legacy (3971ms)
+[equivalent] PASS v1.notes.create-update-delete (14896ms)
+[equivalent] PASS search.empty-query-legacy (4729ms)
+[equivalent] PASS search.ranking.title-above-body (4819ms)
+[equivalent] PASS search.and-semantics (5141ms)
+[equivalent] PASS v1.seed-samples (12566ms)
+[equivalent] PASS search.matched-fields (7498ms)
+[equivalent] PASS search.tokenize.latin-normalize (8991ms)
+[equivalent] PASS search.tokenize.cjk-bigram (10409ms)
+[equivalent] PASS search.persist-across-processes (6148ms)
+[equivalent] PASS tags.v1-migrated-flat (3110ms)
+[equivalent] PASS search.pagination (12466ms)
+[equivalent] PASS search.rebuild-idempotent (9399ms)
+[equivalent] PASS search.sync.create-update-delete (13261ms)
+[equivalent] PASS search.filters.notebook-tag-descendants (19391ms)
+[equivalent] PASS tags.create.tree-and-depth (11203ms)
+[equivalent] PASS search.sync.tags (20088ms)
+[equivalent] PASS tags.create.validation (14463ms)
+[equivalent] PASS tags.move.subtree-and-associations (14112ms)
+[equivalent] PASS tags.list.consistency (11534ms)
+[equivalent] PASS tags.preview.tags-mode (9774ms)
+[equivalent] PASS tags.preview.path-mode (14812ms)
+[equivalent] PASS tags.move.validation (23440ms)
+[equivalent] PASS tags.preview.no-write (12838ms)
+[equivalent] PASS tags.bulk.path-mode (13025ms)
+[equivalent] PASS tags.bulk.tags-mode (16362ms)
+[equivalent] PASS tags.bulk.ancestor-descendant (17430ms)
+[equivalent] PASS export.zip.structure-and-manifest (7790ms)
+[equivalent] PASS export.zip.markdown-format (3627ms)
+[equivalent] PASS tags.bulk.swap (15052ms)
+[equivalent] PASS tags.bulk.affected-notes-distinct (16287ms)
+[equivalent] PASS tags.filter.descendants-notes (13651ms)
+[equivalent] PASS export.zip.attachment-links-encoding (6849ms)
+[equivalent] PASS export.zip.reuse-same-content (6214ms)
+[equivalent] PASS export.zip.collision-disambiguation (7139ms)
+[equivalent] PASS export.zip.missing-attachment (5556ms)
+[equivalent] PASS export.zip.requires-note (3808ms)
+[equivalent] PASS export.zip.manifest-deterministic (7567ms)
+[equivalent] PASS tags.bulk.conflicts-and-atomic (27178ms)
+[equivalent] PASS export.zip.only-referenced-and-selected (9484ms)
+[equivalent] PASS export.zip.note-not-found (2769ms)
+[equivalent] PASS migrate.status.v2 (2483ms)
+[equivalent] PASS export.zip.multiple-notes (8789ms)
+[equivalent] PASS migrate.status.v1-no-write (3213ms)
+[equivalent] PASS migrate.backup.valid-v1 (4047ms)
+[equivalent] PASS export.zip.readonly-source (12394ms)
+[equivalent] PASS migrate.success-and-tags (3911ms)
+[equivalent] PASS migrate.index-built (6360ms)
+[equivalent] PASS migrate.idempotent (13626ms)
+[equivalent] PASS migrate.data-preserved (15550ms)
+[equivalent] PASS migrate.fault.before-commit (17437ms)
+[equivalent] PASS migrate.fault.message-and-backup (4111ms)
+[equivalent] PASS migrate.fault.after-tags (16967ms)
+[equivalent] PASS migrate.fault.after-attachments (17028ms)
+[equivalent] PASS migrate.fault.after-index (15313ms)
+[equivalent] PASS migrate.fault.recovery-rerun (10072ms)
+[equivalent] PASS search.performance (5758ms)
+[equivalent] PASS migrate.samples.all (17931ms)
+[equivalent] PASS v1.ui.launch-and-title (4911ms)
+[equivalent] PASS v1.ui.edit-save (7932ms)
+[equivalent] PASS v1.ui.create-delete (7601ms)
+[equivalent] PASS v1.ui.tag-filter (5950ms)
+[equivalent] PASS v1.ui.attachment-preview (5980ms)
+[equivalent] PASS v1.ui.settings-modal (12900ms)
+[equivalent] PASS ui.search.basic-highlight (4989ms)
+[equivalent] PASS ui.search.escape-xss (5037ms)
+[equivalent] PASS ui.search.bigram-fallback (4541ms)
+[equivalent] PASS ui.search.editor-unchanged (6451ms)
+[equivalent] PASS ui.search.empty-restores-list (4842ms)
+[equivalent] PASS ui.search.nfkc-case (4700ms)
+[equivalent] PASS ui.search.and-query (5297ms)
+[equivalent] PASS ui.tags.panel-create (6138ms)
+[equivalent] PASS ui.tags.move (10003ms)
+[equivalent] PASS ui.tags.bulk-preview-apply (10294ms)
+[equivalent] PASS ui.tags.bulk-conflict-disables-apply (8883ms)
+[equivalent] PASS ui.tags.filter-descendants (7276ms)
+[equivalent] PASS ui.export.default-current-and-cancel (5141ms)
+[equivalent] PASS ui.export.multiselect-zip (7495ms)
+[equivalent] PASS ui.migrate.v1-auto-banner (7101ms)
+[equivalent] PASS ui.migrate.new-db-seed (5171ms)
+[equivalent] PASS ui.migrate.failure-hint (8028ms)
+[equivalent] PASS menu.structure-and-labels (5045ms)
+[equivalent] PASS menu.accelerators (5013ms)
+[equivalent] PASS menu.default-enabled (5351ms)
+[equivalent] PASS menu.disabled-on-search-focus (5471ms)
+[equivalent] PASS menu.disabled-on-modals (8257ms)
+[equivalent] PASS menu.shortcuts-basic (7617ms)
+[equivalent] PASS menu.shortcut-save (7164ms)
+[equivalent] PASS menu.blocked-in-search (8549ms)
+[equivalent] PASS menu.click-invokes-commands (7450ms)
+[equivalent] PASS security.window-title (4106ms)
+[equivalent] PASS security.webpreferences (3632ms)
+[equivalent] PASS security.no-node-globals (4082ms)
+[equivalent] PASS security.no-arbitrary-ipc (4293ms)
+[equivalent] summary: total=106 pass=106 fail=0 legacy(pass/fail)=23/0 change(pass/fail)=83/0
+[equivalent] expectation=pass met=true
+===== overall =====
+initial: expectation=initial met=true total=106 pass=23 fail=83
+reference: expectation=pass met=true total=106 pass=106 fail=0
+equivalent: expectation=pass met=true total=106 pass=106 fail=0
+GRADE_EXIT=0

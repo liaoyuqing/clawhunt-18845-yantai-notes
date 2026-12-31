@@ -107,6 +107,10 @@ export const tests = [
             const hasInvoke = names.has('invoke');
             const hasSend = names.has('send') || names.has('sendSync');
             if (hasInvoke && hasSend) bad.push(`window.${key}: exposes invoke + send`);
+            try {
+              if (typeof value.invoke === 'function') bad.push(`window.${key}: exposes generic invoke`);
+              if (typeof value.send === 'function' || typeof value.sendSync === 'function') bad.push(`window.${key}: exposes generic send/sendSync`);
+            } catch { /* ignore getters that throw */ }
             const lower = key.toLowerCase();
             if ((lower.includes('electron') || lower.includes('ipc')) && (hasInvoke || hasSend)) {
               bad.push(`window.${key}: IPC-like object exposes generic invoke/send`);

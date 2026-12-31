@@ -89,26 +89,34 @@ export function indexNote(db: Db, noteId: number): void {
 
 export function rebuildSearchIndex(db: Db): { indexed: number } {
   db.exec('DELETE FROM search_postings; DELETE FROM search_docs; DELETE FROM search_terms;');
+  // Performance (10k-note corpus): the term lookup index is only needed for query
+  // and incremental updates. Dropping it during a full rebuild and recreating it
+  // once at the end avoids per-row index maintenance on ~1.7M postings.
+  db.exec('DROP INDEX IF EXISTS ix_search_postings_term');
   const ids = (db.prepare('SELECT id FROM notes ORDER BY id').all() as Array<{ id: number }>).map((r) => Number(r.id));
   const insertDoc = db.prepare('INSERT INTO search_docs(note_id, title_len, body_len, tags_len) VALUES (?, ?, ?, ?)');
+  const insertPosting = db.prepare('INSERT OR IGNORE INTO search_postings(note_id, field, term, tf, positions) VALUES (?, ?, ?, ?, ?)');
+  const noteStmt = db.prepare('SELECT title, body FROM notes WHERE id = ?');
+  const tagStmt = db.prepare('SELECT t.path FROM tags t JOIN note_tags nt ON nt.tag_id = t.id WHERE nt.note_id = ? ORDER BY t.path');
   const termToNotes = new Map<string, Set<number>>();
   for (const id of ids) {
-    const fields = buildFieldTokens(db, id); if (!fields) continue;
-    const postingRows: PostingRow[] = [];
+    const note = noteStmt.get(id) as { title: string; body: string } | undefined; if (!note) continue;
+    const tagRows = tagStmt.all(id) as Array<{ path: string }>;
+    const fields = tokenizeFields({ title: note.title, body: note.body, tags: tagRows.map((r) => r.path) });
     for (const field of fields) {
       const grouped = new Map<string, number[]>();
       for (const token of field.tokens) { const list = grouped.get(token.term) ?? []; list.push(token.pos); grouped.set(token.term, list); }
       for (const [term, positions] of grouped) {
-        postingRows.push({ noteId: id, field: field.field, term, tf: positions.length, positions: positions.join(',') });
+        insertPosting.run(id, field.field, term, positions.length, positions.join(','));
         let set = termToNotes.get(term); if (!set) { set = new Set<number>(); termToNotes.set(term, set); }
         set.add(id);
       }
     }
-    insertPostingRows(db, postingRows);
     insertDoc.run(id, fields[0].length, fields[1].length, fields[2].length);
   }
   const insertTerm = db.prepare('INSERT INTO search_terms(term, df) VALUES (?, ?)');
   for (const [term, notes] of termToNotes) insertTerm.run(term, notes.size);
+  db.exec('CREATE INDEX IF NOT EXISTS ix_search_postings_term ON search_postings(term, note_id)');
   return { indexed: ids.length };
 }
 
@@ -141,7 +149,11 @@ export function searchIndexTerms(db: Db, query: string): IndexedHit[] {
   const termDf = new Map<string, number>();
   const dfStmt = db.prepare('SELECT df FROM search_terms WHERE term = ?');
   for (const term of terms) termDf.set(term, Number((dfStmt.get(term) as { df?: number } | undefined)?.df ?? 0));
-  const normalizedQuery = normalizeSearchText(query).trim().replace(/\s+/g, ' ');
+  // Review F-03: the phrase bonus must depend only on the deduplicated query-term set,
+  // never on the raw query string (TASK §二变更一3). '知识库 知识库' vs '知识 知识库' vs '知识库'
+  // share the same deduplicated terms and therefore identical scores (the phrase bonus keys
+  // off the canonical deduplicated term sequence, not the raw user string).
+  const normalizedQuery = terms.join(' ');
   const metaStmt = db.prepare('SELECT n.updated_at, n.title, n.body FROM notes n JOIN search_docs d ON d.note_id = n.id WHERE n.id = ?');
 
   const hits: IndexedHit[] = [];

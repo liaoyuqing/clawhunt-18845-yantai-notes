@@ -1,0 +1,13 @@
+[a] build exit=0; vite/tsc output captured (574 chars)
+[a] Electron {"label":"a","title":"砚台 · 离线知识库","noteCount":120,"schemaVersion":1,"hasSearchApi":"undefined","hasZipApi":"undefined","migrationBanner":0,"tagsToggleButton":0,"oldSearchHit":1,"oldBodyHasPhrase":true,"attachmentPreviews":1}
+[a] unsupported-v2-commands {"search":{"status":1,"code":"UNKNOWN_COMMAND"},"migrate-status":{"status":1,"code":"UNKNOWN_COMMAND"},"export-zip":{"status":1,"code":"UNKNOWN_COMMAND"}}
+[b] build exit=0; vite/tsc output captured (574 chars)
+[b] Electron {"label":"b","title":"砚台 · 离线知识库","noteCount":120,"schemaVersion":1,"hasSearchApi":"undefined","hasZipApi":"undefined","migrationBanner":0,"tagsToggleButton":0,"oldSearchHit":1,"oldBodyHasPhrase":true,"attachmentPreviews":1}
+[b] unsupported-v2-commands {"search":{"status":1,"code":"UNKNOWN_COMMAND"},"migrate-status":{"status":1,"code":"UNKNOWN_COMMAND"},"export-zip":{"status":1,"code":"UNKNOWN_COMMAND"}}
+yt-replay PASS
+OK two independent seeds are logically identical
+OK seed counts are 3/120/18/30 at schema v1
+OK v1 CLI has no v2 commands (search/migrate-status/export-zip)
+OK initial Electron window shows 120 notes and old search works
+OK initial UI has attachment preview and no v2 APIs/banner/tag toggle
+OK second Electron run matches the first

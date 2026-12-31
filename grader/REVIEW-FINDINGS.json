@@ -1,0 +1,564 @@
+{
+  "reviewer": {
+    "name": "delivery-18845/verifier-reviewer",
+    "sessionId": "<redacted-session-id>",
+    "identity": "独立上下文 AI 子代理（非人类工程师，无人类签章或参与）",
+    "date": "2026-12-31",
+    "independence": "与实现作者、原 grader 作者、原参考解作者非同一上下文；仅阅读 TASK.md 与 grader 源码(独立输入目录)，运行预构建黑盒 CLI/Electron，不阅读任何实现源码/overlay/mutants/evidence/历史报告"
+  },
+  "inputs": {
+    "taskSha256": "4C8784EC63BA1913615238559EA12BDAC54CA855C95E9E50B20FAF96381D01EC",
+    "contractFile": "TASK.md（复核输入基线副本）",
+    "reviewedGrader": "复核输入基线副本的 grader/{lib,tests,run-grade.mjs,run-mutants.mjs}",
+    "blackboxTargets": [
+      "复核输入基线预构建工作区 reference-workspace (prebuilt dist only)",
+      "复核输入基线预构建工作区 initial-workspace (prebuilt dist only)"
+    ],
+    "baselineHashFile": "交付工作目录的输入哈希基线文件（不随仓库分发）"
+  },
+  "summary": {
+    "totalTests": 106,
+    "pass": 65,
+    "gap": 11,
+    "weak": 30,
+    "overStrict": 0
+  },
+  "suiteVerdicts": {
+    "v1-cli.mjs": {
+      "pass": 9,
+      "gap": 1,
+      "weak": 3,
+      "overStrict": 0
+    },
+    "v1-ui.mjs": {
+      "pass": 2,
+      "gap": 1,
+      "weak": 3,
+      "overStrict": 0
+    },
+    "search.mjs": {
+      "pass": 6,
+      "gap": 4,
+      "weak": 5,
+      "overStrict": 0
+    },
+    "ui-search.mjs": {
+      "pass": 3,
+      "gap": 0,
+      "weak": 4,
+      "overStrict": 0
+    },
+    "tags.mjs": {
+      "pass": 12,
+      "gap": 3,
+      "weak": 1,
+      "overStrict": 0
+    },
+    "ui-tags.mjs": {
+      "pass": 3,
+      "gap": 0,
+      "weak": 2,
+      "overStrict": 0
+    },
+    "export.mjs": {
+      "pass": 10,
+      "gap": 0,
+      "weak": 2,
+      "overStrict": 0
+    },
+    "ui-export.mjs": {
+      "pass": 0,
+      "gap": 0,
+      "weak": 2,
+      "overStrict": 0
+    },
+    "migration.mjs": {
+      "pass": 10,
+      "gap": 1,
+      "weak": 3,
+      "overStrict": 0
+    },
+    "ui-migration.mjs": {
+      "pass": 2,
+      "gap": 0,
+      "weak": 1,
+      "overStrict": 0
+    },
+    "menu.mjs": {
+      "pass": 5,
+      "gap": 1,
+      "weak": 3,
+      "overStrict": 0
+    },
+    "security.mjs": {
+      "pass": 3,
+      "gap": 0,
+      "weak": 1,
+      "overStrict": 0
+    }
+  },
+  "findings": [
+    {
+      "id": "F-01",
+      "severity": "high",
+      "category": "performance/contract",
+      "testIds": [
+        "search.performance"
+      ],
+      "contract": "TASK §五：10,000 条，每条约 200 个汉字、3 个标签，存在并行负载的共享主机；首次建库+索引≤40s，重启打开同一库后查询前 20≤4s，增量保存≤4s；记录实测",
+      "evidence": "probe-perf.mjs 黑盒实测 reference seed+migrate=32.56s(≤40)、query 646ms(≤4s)、update 460ms(≤4s)，但样本 id1 titleLen7 bodyLen97 tags2；id95 titleLen13 bodyLen68 tags2；id500 bodyLen69 tags2；id9999 bodyLen69 tags2，明显低于契约约 200 汉字/3 标签；测试只跑一次且无实际并行负载/显式冷重启控制，update 之前 getNote 读取计入计时外。",
+      "recommendation": "修正种子/10k 测试形态到约 200 汉字、3 标签并保持现有阈值；如需严格验证重启，用独立进程先退出再 search；建议保留宽松阈值（30s/40s 等）记录 t.log 实测而不收紧毫秒断言。补丁已在 search.mjs 计时前断言 note1/95/500/9999 CJK>=160 与 tags===3（当前 reference 种子会暴露 F-01；应改实现/种子或测试夹具而非放宽）。",
+      "disposition": "必须修（性能验收样本形态）；阈值改动可选"
+    },
+    {
+      "id": "F-02",
+      "severity": "high",
+      "category": "error-contract",
+      "testIds": [
+        "v1.cli.error-contract",
+        "migrate.*",
+        "tags.validate.*",
+        "export.zip.*"
+      ],
+      "contract": "TASK §四：成功在 stdout 单行 JSON {\"ok\":true...} exit0；失败在 stderr 输出 {\"ok\":false,\"error\":{\"code\",\"message\"}} exit非0",
+      "evidence": "grader/lib/context.mjs:70-86 中 const strict=opts.strictStderr!==false 但 json = strict ? (parsedStderr??parsedStdout) : (parsedStderr??parsedStdout)，两分支相同；因此默认 t.err 接受失败 JSON 写在 stdout，仅 expectStderrJson 才断言 stderr（v1.cli.error-contract 仅 1 条用）。黑盒 probe-misc 参考 CLI 实际失败输出在 stderr、stdout 为空，故当前实现未违规但测试会放过违规实现。",
+      "recommendation": "修 lib/context.mjs：默认 strictStderr=true 时失败 JSON 只能从 parsedStderr 取，strictStderr:false 才允许 stdout；并断言失败 stdout 为空/至多警告。已在 reviewer-patch/grader/lib/context.mjs 产出完整修订版。",
+      "disposition": "必须修（严格错误契约）"
+    },
+    {
+      "id": "F-03",
+      "severity": "high",
+      "category": "search/contract",
+      "testIds": [
+        "search.tokenize.cjk-bigram",
+        "search.sync.tags"
+      ],
+      "contract": "TASK §二变更一3：对查询做相同切词并去重；§二变更一5：索引随标签改名/移动/批量重命名同步",
+      "evidence": "(a) cjk-bigram 只测 知识库、知识 库、单字库、标点，未测重复查询词去重；黑盒 probe-misc 显示 reference query 知识库 score 67.644262，而 知识库 知识库 63.644262、知识 知识库 63.644262（重复词改变分数，与契约去重疑点）。(b) search.sync.tags 名叫 moved 的断言只是再次 search(同步标签换)，整个文件没有任何 moveTag 调用；标签移动后的索引同步未覆盖。",
+      "recommendation": "在 search.tokenize.cjk-bigram 加去重同词查询 score/ids 一致性断言；在 search.sync.tags 增加 createTag 父→moveTag→search 旧/新词与关联检查。已产出 reviewer-patch/grader/tests/search.mjs（同条测试 id，结构 106 不变）。注意：去重断言与参考实现当前行为冲突，需修实现或确认契约后再保留此断言。",
+      "disposition": "必须修（移动同步覆盖）+ 去重需实现/契约确认"
+    },
+    {
+      "id": "F-04",
+      "severity": "medium",
+      "category": "tags/contract",
+      "testIds": [
+        "tags.preview.tags-mode",
+        "tags.preview.path-mode"
+      ],
+      "contract": "TASK §二变更二5：预览必须先给出每项 fromPath/toPath（同批祖先+后代最终路径重算）",
+      "evidence": "两测试各只 changeEntry root 一条，不查后代改名；黑盒 probe-bulk 显示 reference preview tags root rename 返 root/child/grand 3 条 changes，path 子树返 child+grand 2 条，说明参考实现已列全，测试未锁住。",
+      "recommendation": "在 tags.mjs 给 tags-mode 补 changeEntry(预览旧/预览子).toPath===预览新/预览子；path-mode 补 changeEntry(路径旧/路径子/路径孙).toPath===路径旧/路径新/路径孙。已产出 reviewer-patch/grader/tests/tags.mjs。",
+      "disposition": "必须修（补断言，不改原有 18 项）"
+    },
+    {
+      "id": "F-05",
+      "severity": "high",
+      "category": "menu/coverage",
+      "testIds": [
+        "menu.disabled-on-modals",
+        "ui.export.multiselect-zip",
+        "ui.tags.move",
+        "ui.export.default-current-and-cancel",
+        "ui.migrate.failure-hint",
+        "ui.tags.panel-create"
+      ],
+      "contract": "TASK §二变更五4：弹窗（导出、批量重命名、移动标签、设置）打开时五个命令都不可执行且菜单禁用；导出进行中也全部禁用",
+      "evidence": "menu.disabled-on-modals 仅打开 settings-modal 与 export-modal 两个；bulk-rename-modal、tag-move-modal 打开时与导出进行中的五命令/按钮禁用完全未测。ui-export 只在确认前检查默认勾选，确认后未检查进行中状态；导出 modal 打开时已测禁用。ui.tags.move 未验 modal 打开禁用态。",
+      "recommendation": "在原有菜单/UI 测试内追加：打开 bulk-rename-modal 与 tag-move-modal 后 assert 五 menu enabled false + 4 buttons disabled；关闭恢复。导出进行中禁用需可控慢导出/钩子（或由 export-confirm 后立即采样）；若不可稳定采样则记为接受限制并在实现/测试加可控点。",
+      "disposition": "必须修（新增断言/同测试 id）；导出中动态禁用可作可选稳健改进"
+    },
+    {
+      "id": "F-06",
+      "severity": "medium",
+      "category": "export-ui/coverage",
+      "testIds": [
+        "ui.export.default-current-and-cancel"
+      ],
+      "contract": "TASK §三：YANTAI_EXPORT_DIR 未设置时确认导出打开系统保存框；取消保存框则保持弹窗",
+      "evidence": "ui-export.default-current-and-cancel 只点 export-cancel 断言弹窗关闭、exportDir 无 zip（在已设置 YANTAI_EXPORT_DIR 的默认环境）；没有不带 YANTAI_EXPORT_DIR 的分支，因此“系统保存框取消保持弹窗”未覆盖。测试名/取消断言与契约的“弹窗取消”分支混淆。",
+      "recommendation": "新增/扩展现有 ui-export 测试覆盖 env YANTAI_EXPORT_DIR 未设置时的保存框取消；桌面对话框测试在 Windows 需驱动原生 dialog（playwright 无法直接操作系统框），可用主进程 dialog 事件 mock 或记录调用后模拟取消并断言弹窗保持；注意 Electron API 约束。若不值得改，记录为接受限制并明确未被测试覆盖。",
+      "disposition": "可选/建议新增覆盖；若不实现须保留说明"
+    },
+    {
+      "id": "F-07",
+      "severity": "high",
+      "category": "v1-regression",
+      "testIds": [
+        "v1.settings.get",
+        "v1.ui.settings-modal"
+      ],
+      "contract": "TASK §一/§四：旧功能包括保存主题与字号设置；get-settings / save-settings 继续可用",
+      "evidence": "v1.settings.get 只断言 get-settings 返回非空对象，未调用 save-settings、未验证 theme/fontSize 读写与跨进程持久；v1.ui.settings-modal 只验 modal 可见/controls>0/可关闭，未改设置或回读。TASK UX §三说旧界面保留 settings-button/settings-modal；v1 的 save-settings 被完全漏测。",
+      "recommendation": "在 v1.settings.get（legacy id 不改名）扩展：save-settings --db 改 theme/font-size（probe-v1 黑盒显示 --theme dark、--font-size 18 生效，fontSize 字段及跨进程 get-settings 回读），断言回读一致与重开一致；v1.ui.settings-modal 可验证控件变更后发/关闭或 put 到 UI；若不改 UI 至少 CLI save-settings 必测。",
+      "disposition": "必须修（v1 旧功能回归）"
+    },
+    {
+      "id": "F-08",
+      "severity": "medium",
+      "category": "test-doomed/semantics",
+      "testIds": [
+        "v1.ui.create-delete",
+        "v1.ui.attachment-preview",
+        "ui.tags.bulk-preview-apply",
+        "search.whitespace-query-legacy",
+        "export.zip.only-referenced-and-selected",
+        "ui.search.nfkc-case",
+        "ui.migrate.new-db-seed"
+      ],
+      "contract": "TASK §一旧功能、§二契约精确断言、§四失败/成功语义",
+      "evidence": "(1) v1.ui.create-delete 仅 notes<=120，删除后仍 121 或误删其它至 119 都会过，已补丁 assertEqual(120)。(2) v1.ui.attachment-preview 的 details 含 data-testid=attachment-preview-* 属性，/attachment/i 必然命中，是恒真弱断言；已补丁移除该分支只保留 name/content/data:/blob:/https?。(3) ui.tags.bulk-preview-apply 的 bulk-affected 只 /2/，120 也会过；已补丁 /(?:^|\\D)2(?:\\D|$)/。(4) whitespace-query 只比 ids/total/score，未要求完整响应一致；已补丁 limit/offset/hasMore/items JSON 相等。(5) only-referenced-and-selected 仅 includes(selected)，未锁定 noteIds 精确集合；已补丁 exact [selected] 且 other 不得列（契约“所选笔记”）。探针验证 reference 仅列 selected。(6) ui.search.nfkc-case 全角查询后 snippet 仅 typeof string；已补丁非空。(7) ui.migrate.new-db-seed 未验 backup/先 v1 中间态（后者黑盒不可观测，接受限制）。",
+      "recommendation": "采用 reviewer-patch 对应修改；保留同测试 id/106 结构。",
+      "disposition": "已提供修订，属必须的断言加固"
+    },
+    {
+      "id": "F-09",
+      "severity": "medium",
+      "category": "export/contract",
+      "testIds": [
+        "export.zip.missing-attachment",
+        "export.zip.structure-and-manifest",
+        "export.zip.multiple-notes"
+      ],
+      "contract": "TASK §四 export-zip 返回 {out,noteCount,attachmentCount,missing}；§二变更三4 manifest.missing 列 noteId,attachmentId,reference；§二变更三5 manifest.attachments noteIds 为所选笔记",
+      "evidence": "missing-attachment 仅检查 result.missing.length===2 未核每项字段内容（result.missing 与 manifest.missing 内容可能不同）；structure-and-manifest 仅 noteIds includes；multiple-notes 未核 manifest noteIds。",
+      "recommendation": "可在现有 missing-attachment 增加 result.missing 每项 noteId/attachmentId/reference 断言（与 manifest 对齐）；structure/multiple 的 noteIds 可 exact 单 selected（避免多个未引用笔记出现），但不强制跨库引用。",
+      "disposition": "可选改进（非阻塞）；missing 结果字段属契约值得补"
+    },
+    {
+      "id": "F-10",
+      "severity": "medium",
+      "category": "search/ranking-assertion",
+      "testIds": [
+        "search.ranking.title-above-body",
+        "search.matched-fields",
+        "search.cjk-bigram"
+      ],
+      "contract": "TASK §二变更一2/3：NFKC+小写切词；排序必须按词频、字段权重（标题>标签>正文）、长度归一、IDF",
+      "evidence": "ranking 只构造同长同词频 title>body；未验标签权重介于两者，未验多词频/长度差异/IDF 排序，若实现硬编码“标题命中固定加权”也可过。probe-more 黑盒造词测 reference: 词频 2 score127.31>词频1 67.07；短标题 body/标题长度长 54.23>38.42；权重 title 50.17>tag 20.11>body 9.05，证明参考实现行为可，但现行测试抓不到这些退化。matched-fields 只 includes 模糊串，未精确字段集合。",
+      "recommendation": "在现有 ranking 测试加标签 vs 正文、标题 vs 标签样本及相同长度/词频仅标签命中更高；加词频/长度排序样本（不要对具体分值硬编码），保持排序断言；matchedFields 精确集合可放宽兼容 tags/tag 单复数。",
+      "disposition": "可选改进（提升区分力，非必须）"
+    },
+    {
+      "id": "F-11",
+      "severity": "medium",
+      "category": "search/rebuild-and-tokenize",
+      "testIds": [
+        "search.rebuild-idempotent",
+        "search.tokenize.latin-normalize",
+        "search.and-semantics"
+      ],
+      "contract": "TASK §二变更一2：拉丁字母/数字连续串作为一个小写词；§二变更一7：rebuild-search 清空并重建索引，结果幂等",
+      "evidence": "rebuild-idempotent 只断言 indexed>0/前后结果一致/notes120，不能证明清空旧索引，也不测删除后重建排除旧词（黑盒无法直接读索引表）；latin-normalize 未测 abc123 vs abc 123、abc1234 的连续串边界；and-semantics 只测独立造词。",
+      "recommendation": "可在 rebuild 测试前 create 删除一个词/rebuild 后断言旧词不存在（验证无残留结果），并在 latin-normalize 加 abc123 不与 abc 123 匹配或按契约连续串预期样本；黑盒下索引表物理清空仍是接受限制。",
+      "disposition": "可选改进/部分接受限制"
+    },
+    {
+      "id": "F-12",
+      "severity": "low",
+      "category": "ui-search/coverage",
+      "testIds": [
+        "ui.search.basic-highlight",
+        "ui.search.bigram-fallback",
+        "ui.search.and-query",
+        "ui.search.empty-restores-list"
+      ],
+      "contract": "TASK §二变更一6：按查询中文连续片段和拉丁词在标题、正文摘要高亮；整段未连续可退回命中的双字词",
+      "evidence": "basic-highlight 只检查标题 mark 非空且文字∈{知识库,知识,识库}，不要求每个命中双字都高亮、不查 snippet mark；bigram-fallback 只要求 marks.length>0 且每个在 {知识,识库}，未要求两个都出现；and-query 只验 title mark>0 与存在性；empty-restores-list 只验可见为子集+含非命中，未比完整集合/顺序。",
+      "recommendation": "可加 requirement：bigram fallback 需包含 知识 和 识库 各 mark；basic-highlight 校验标题/摘要所有应高亮双字；and-query 断言两词来自跨字段的命中；empty-restores 对照 CLI 空查询首屏 ids。",
+      "disposition": "可选改进（非必须，当前已能挡住多数退化）"
+    },
+    {
+      "id": "F-13",
+      "severity": "medium",
+      "category": "v1-regression/UI",
+      "testIds": [
+        "v1.ui.tag-filter",
+        "v1.export-md.single",
+        "v1.seed-samples",
+        "v1.ui.settings-modal"
+      ],
+      "contract": "TASK §一旧功能全保留：标签筛选、export-md、seed-samples、保存主题与字号设置；§二变更三7 旧 export-md 保持旧行为不改附件链接",
+      "evidence": "v1.ui.tag-filter 只验 ≥1 个可见且全部⊆expected，不要求 expected 全显示；TASK 旧列表/分页下可能只第一页，但至少应差集为空或明确分页语义；v1.export-md.single 只包含关键词+attachment:// 正则，未逐字复现旧导出格式或确认完整链接保留；v1.seed-samples 显式 --count6 而非默认，且 titles.size>=1 允许六样本相同内容（probe-more 实测 reference 六样本 seed 9001..9006、notes20..30 且 n1 不同）；v1.ui.settings-modal 同 F-07。",
+      "recommendation": "tag-filter 补 expected 全集或分页总页校验；export-md 补旧格式/全附件原始 attachment://出现次数；seed-samples 移除 --count 显式依赖（已补丁）并断言 note 数/种子/标题至少差异；settings 必测见 F-07。",
+      "disposition": "seed-samples --count 已补丁；其余可选/必须区分"
+    },
+    {
+      "id": "F-14",
+      "severity": "medium",
+      "category": "security/ipc",
+      "testIds": [
+        "security.no-arbitrary-ipc"
+      ],
+      "contract": "TASK §一窗口/preload：只暴露有名字的固定方法，不暴露通用 invoke/send 或任意通道；§二变更五5 白名单 IPC（如 app:command）",
+      "evidence": "security.no-arbitrary-ipc 规则依赖 key 含 electron/ipc/api/bridge 或同时 invoke+send；若暴露 window.foo.invoke (key 无关键词且无 send) 会漏检；未验证白名单通道名/仅固定方法名；window propCount>20 仅防壳。",
+      "recommendation": "在现有测试内扩展：对 window 自有属性/value 若存在可调用 invoke/send/sendSync 即标记 bad（而非仅关键词），并断言已知桥对象无列举通用方法；精确白名单仍需实现导出固定方法名或主进程 IPC channel 检查，黑盒无法完全枚举。已补丁 security.mjs 增加独立 invoke/send/sendSync 检。",
+      "disposition": "必须修/已补丁（泛化 IPC 漏洞）；通道白名单白盒限制记录"
+    },
+    {
+      "id": "F-15",
+      "severity": "low",
+      "category": "infrastructure/error",
+      "testIds": [
+        "v1.cli.error-contract"
+      ],
+      "contract": "TASK §四成功/失败 JSON 输出与退出码",
+      "evidence": "context.parseJsonLoose 接受任意行内/周围多余文本 JSON，ok()/err 不校验成功 stdout 严格单行 JSON、失败 stdout 为空；v1.cli.error-contract 中 unknown/badId 未断言 exact 错误码（只非空）；probe-misc 参考实现非命令先报 ARG_MISSING(--db required) 而非特定未知命令码（契约允许新增内部错误码但需语义对应，未知命令无列）。",
+      "recommendation": "context.ok/err 可收紧：成功 stdout trim 后单 JSON 对象（允许 stderr ExperimentalWarning）；失败 strict 下要求 stderr 可解析 JSON、stdout 空白；不用强断言未知命令特定码（契约未列），但至少断言 error JSON schema。",
+      "disposition": "可选基础设施改进（F-02 已覆盖 core）"
+    },
+    {
+      "id": "F-16",
+      "severity": "low",
+      "category": "migration/coverage",
+      "testIds": [
+        "migrate.fault.before-commit",
+        "migrate.fault.after-tags",
+        "migrate.fault.after-attachments",
+        "migrate.fault.after-index",
+        "migrate.success-and-tags",
+        "migrate.data-preserved",
+        "migrate.samples.all"
+      ],
+      "contract": "TASK §二变更四2：失败整体回滚到可用 v1、已有数据不变、备份保留；4：不改变 id/时间/标题/正文/笔记本/标签配对/附件；5：故障注入到对应阶段抛 MIGRATION_FAULT",
+      "evidence": "四 fault 测试共用 helper 只证明最终库=原快照与 MIGRATION_FAULT，不能证明 after-tags/after-attachments/after-index 阶段实际到达或单 SQLite 事务而非分步补偿；success-and-tags 只验 tag1 技术/18 root 不逐项名称/note_tags 配对；data-preserved 只核 custom note2/note1/4 + tags ids/name/count + listIds，不是全量 SQL 行字节；samples.all 用同一 seed-samples 6 份（未核内容不同，但黑盒 probe-more 显示 reference 不同 seed/notes）。",
+      "recommendation": "作为黑盒验收这些限制可接受；桌面实现方可在迁移中写阶段标记/诊断挂钩或增加中间观测测试（会侵入实现），否则在报告保留“不可直接证明阶段”的接受限制。可补 success-and-tags 逐 18 名称和抽样 note_tags 配对。",
+      "disposition": "可接受限制（核心回滚/可读/备份已测）；抽样补强可选"
+    },
+    {
+      "id": "F-17",
+      "severity": "low",
+      "category": "menu/coverage",
+      "testIds": [
+        "menu.structure-and-labels",
+        "menu.shortcuts-basic",
+        "menu.click-invokes-commands",
+        "menu.blocked-in-search"
+      ],
+      "contract": "TASK §二变更五1/2/3/4：编辑菜单使用系统撤销/重做/剪切/复制/粘贴角色；快捷键渲染层统一拦截不双触发；菜单/按钮/快捷键同一命令服务与被禁态",
+      "evidence": "structure 只验 roles 在整棵菜单中存在，未断言都位于 编辑 menu 下；accelerators 只验归一化字符串，Ctrl 快捷键只测 Control（Windows 目标可），未测 Meta；click-invokes 未直接点 cmd-save；blocked-in-search 只直接点击 cmd-new/cmd-export，未菜单点击 cmd-save/cmd-toggleTags；快捷键防双触发只 Ctrl+N count 防 1 次，Ctrl+S/E/T 未验证无重复触发副作用。",
+      "recommendation": "在 menu.structure 断言 editMenu 子项含五 roles；click-invokes 加 cmd-save 点击保存 title/body；blocked-in-search 扩展 cmd-save/cmd-toggleTags 菜单点击不变；双触发可对 export 观察文件数量或切换面板只翻转一次断言。",
+      "disposition": "可选改进（不影响当前强主要行为）"
+    },
+    {
+      "id": "F-18",
+      "severity": "low",
+      "category": "tag-validation/coverage",
+      "testIds": [
+        "tags.create.validation",
+        "tags.bulk.swap",
+        "tags.list.consistency"
+      ],
+      "contract": "TASK §二变更二1-5：名称 trim/非空/不能含 /、最长80；path全局唯一；swap 同级标签名最终无重名可通过；超出4层拒绝",
+      "evidence": "create.validation 未明确测空/全空白应统一错误码（允许 TAG_NAME_INVALID|ARG_MISSING 合理但宽）；未测 80 字符边界中文/Unicode 计法；bulk.swap 只测两 root 与同级子交换，未测带后代祖先交换后后代 path；list.consistency 只验 leaf noteCount=1，后 count 含后代未全量。",
+      "recommendation": "可补 80 字符 UTF-16/Unicode 边界、祖先带后代交换后全 path 断言、tag noteCount 含子标签语义样本（若契约 noteCount 有明确语义）。",
+      "disposition": "可接受限制/可选"
+    },
+    {
+      "id": "F-19",
+      "severity": "low",
+      "category": "test-helper/semantics",
+      "testIds": [
+        "search.persist-across-processes",
+        "migrate.fault.*",
+        "tags.bulk.*"
+      ],
+      "contract": "TASK §五：重启不丢结果；迁移/批量改名/笔记保存单事务原子、失败不留半成品",
+      "evidence": "black-box CLI每次新进程但未控制重启前后仅清理进程缓存/索引；测试名称 atomic 只能通过冲突前置拒绝验证不写，无法注入事务中途写失败（migrate faults 可注入）；bulk-rename/search sync 单事务无故障注入接口，黑盒不能区分事务 vs 补偿。",
+      "recommendation": "接受限制并在验收说明明确：事务原子性只能靠迁移故障注入与冲突前置验证，其他命令的实现级事务需白盒/代码审查；可新增失败注入契约钩子但题面未要求。",
+      "disposition": "可接受限制"
+    },
+    {
+      "id": "F-20",
+      "severity": "low",
+      "category": "export-return/coverage",
+      "testIds": [
+        "export.zip.missing-attachment",
+        "export.zip.requires-note",
+        "export.zip.note-not-found"
+      ],
+      "contract": "TASK §四 CLI 返回与错误码；§二变更三3/4 缺失附件保持链接与 manifest.missing",
+      "evidence": "missing-attachment 未核 result.missing 项 noteId/attachmentId/reference 与 manifest.missing 一致；requires-note 对 empty --notes 仅调 t.err 未断言 code/无 zip；note-not-found 只 check code。",
+      "recommendation": "在 missing-attachment 断言 result.missing 每项字段与 manifest 对应；requires-note empty notes 断言 ARG_INVALID/ARG_MISSING 且无 zip；note-not-found 断言 stderr JSON 字段（F-02 修后默认强制）。",
+      "disposition": "可选改进（missing result 字段属契约建议补）"
+    },
+    {
+      "id": "F-21",
+      "severity": "low",
+      "category": "ui-migration/coverage",
+      "testIds": [
+        "ui.migrate.new-db-seed",
+        "ui.migrate.failure-hint",
+        "ui.migrate.v1-auto-banner"
+      ],
+      "contract": "TASK §二变更四6：新库先按 v1 种子创建再自动迁；启动迁移失败不得丢数据并显示带备份文件名恢复提示",
+      "evidence": "new-db-seed 只能验最终 schema2/counts，无法黑盒证明存 v1 中间态；failure-hint 只在 before-commit 下验证 schema1/120/note1，未验证失败后 UI 可继续编辑/迁移后重试按钮（契约仅要求提示）；banner data-version 只测 2（正确）。",
+      "recommendation": "可接受限制：中间态无法观测；failure-hint 可增加所有 v1 counts/attachments 数据读取，或输入真实失败后继续操作进 v2 的恢复流程测试（非题面强制按钮，只看提示）。",
+      "disposition": "可接受限制；少量补强可选"
+    },
+    {
+      "id": "F-22",
+      "severity": "low",
+      "category": "ui-tags/coverage",
+      "testIds": [
+        "ui.tags.bulk-preview-apply",
+        "ui.tags.bulk-conflict-disables-apply",
+        "ui.tags.filter-descendants"
+      ],
+      "contract": "TASK §三 UI 钩子：bulk-affected/conflicts/apply（有冲突或未预览禁用）、成功应用弹窗关且标签/列表刷新；标签筛选含后代",
+      "evidence": "bulk-preview-apply 只验 bulk-affected 文本含 2、apply enabled、conflicts空、成功 DB 更新/row显示；未验 UI affected 精确数字（已补丁正则独立数字2）、未验冲突后 notes 不变与冲突详情 code/tagId/path；filter-descendants 只验可见⊆API集合且含后代标签笔记，未验显示集合全部期望（UI可能分页）；conflict test只 tags snapshot 未 notes snapshot。",
+      "recommendation": "采用 ui-tags 补丁 tight affected；可加冲突前后 notes/getNote 快照和冲突文本含 TAG_EXISTS、tagId/path；列表全量可放宽分页但至少验证关键后代笔记。",
+      "disposition": "aff按数字判断已补丁；其余可选"
+    },
+    {
+      "id": "F-23",
+      "severity": "low",
+      "category": "performance/measurement-transparency",
+      "testIds": [
+        "search.performance"
+      ],
+      "contract": "TASK §五：记录实际耗时；重启并打开同一库后单次查询≤4s；阈值宽松上限",
+      "evidence": "search.performance t.log 记录 seed+migrate/query/update，但没在报告中输出实际失败时详细输入形态；只测一次可能受机器抖动，但契约明确阈值宽松且 notice 不使用易抖动毫秒断言；未明确 restart 操作（新 CLI 进程每次新建但并不强制等旧进程退出，因为 CLI 本身已退出后再下一次调用）。",
+      "recommendation": "保留宽松阈值；在报告/测试日志记录样本形态和实测时间；若要强化重启可连续两次独立 CLI 查询比较结果；避免对 performance 用 flaky 重试掩盖真实问题。",
+      "disposition": "可接受限制/部分 F-01 已覆盖"
+    }
+  ],
+  "proposedChanges": [
+    {
+      "file": "lib/context.mjs",
+      "testId": "* (t.err default)",
+      "type": "modify",
+      "description": "strictStderr 默认必须只从 stderr 解析失败 JSON；仅 opts.strictStderr===false 时允许 stdout fallback。TASK §四失败必须在 stderr。",
+      "old": "const json = strict ? (parsedStderr ?? parsedStdout) : (parsedStderr ?? parsedStdout);",
+      "patch": "const json = parsedStderr ?? (strict ? null : parsedStdout);"
+    },
+    {
+      "file": "tests/search.mjs",
+      "testId": "search.whitespace-query-legacy",
+      "type": "modify",
+      "description": "空白 query 必须与空 query 完整一致，而非仅 ids/total/score。",
+      "old": "仅比较 ids/total 与 score===0",
+      "patch": "补 limit/offset/hasMore 相等与 JSON.stringify(listItems(blank))===JSON.stringify(listItems(empty))"
+    },
+    {
+      "file": "tests/search.mjs",
+      "testId": "search.tokenize.cjk-bigram",
+      "type": "modify",
+      "description": "补查询去重：重复查询词不得改变 ids/order/score；同一去重词集合的不同写法同结果（TASK §二变更一3）。",
+      "old": "只测 知识库/知识 库/单字库/标点",
+      "patch": "新增 search、知识库 知识库、知识 知识库 及 知识 知识库 的 ids/score 相等断言（注：当前 reference 实测违反，需实现修复确认）"
+    },
+    {
+      "file": "tests/search.mjs",
+      "testId": "search.sync.tags",
+      "type": "modify",
+      "description": "补 move-tag 后标签索引与关联同步断言（原测试未调用 move-tag）。",
+      "old": "只有 set-note-tags/批量改名；moved 仅再次 searh新名",
+      "patch": "createTag 移动父→moveTag(newTag.id,parent.id)→search 同步标签换 命中 id 且 path 移动同步父/同步标签换；import moveTag"
+    },
+    {
+      "file": "tests/search.mjs",
+      "testId": "search.performance",
+      "type": "modify",
+      "description": "在性能计时前验证 10k 样本形态约 200 汉字/3标签（TASK §五）；当前 reference 种子不满足，补丁用于暴露真实缺口。",
+      "old": "仅 seed+migrate 计时，不检查样本形态",
+      "patch": "对 note 1/95/500/9999 getNote 断言 /㐀-鿿/ 字数>=160 且 tags.length===3；未改阈值 40000/4000/4000"
+    },
+    {
+      "file": "tests/tags.mjs",
+      "testId": "tags.preview.tags-mode",
+      "type": "modify",
+      "description": "补预览后代 changes 的 toPath（TASK §二变更二5，reference 实测已返回后代变更）。",
+      "old": "仅 changeEntry(preview,'预览旧')",
+      "patch": "追加 assertEqual(changeEntry(preview,'预览旧/预览子').toPath,'预览新/预览子')"
+    },
+    {
+      "file": "tests/tags.mjs",
+      "testId": "tags.preview.path-mode",
+      "type": "modify",
+      "description": "补路径模式预览后代 changes 的 toPath。",
+      "old": "仅 changeEntry(preview,'路径旧/路径子')",
+      "patch": "追加 assertEqual(changeEntry(preview,'路径旧/路径子/路径孙').toPath,'路径旧/路径新/路径孙')"
+    },
+    {
+      "file": "tests/ui-tags.mjs",
+      "testId": "ui.tags.bulk-preview-apply",
+      "type": "modify",
+      "description": "bulk-affected /2/ 会匹配 120/12 等，必须独立数字 2；TASK §三预览显示受影响笔记数。",
+      "old": "return /2/.test(text);",
+      "patch": "return /(?:^|\\D)2(?:\\D|$)/.test(text);"
+    },
+    {
+      "file": "tests/v1-ui.mjs",
+      "testId": "v1.ui.create-delete",
+      "type": "modify",
+      "description": "删除后笔记数必须精确回基线 120，而不是 <=120（误删或残留会漏判）。",
+      "old": "assert((await getInfo(t)).notes <= 120, ...)",
+      "patch": "assertEqual(Number((await getInfo(t)).notes), 120, ...)"
+    },
+    {
+      "file": "tests/v1-ui.mjs",
+      "testId": "v1.ui.attachment-preview",
+      "type": "modify",
+      "description": "原正则 /attachment/i 对 data-testid=attachment-preview-<id> 属性恒真，去掉该分支。TASK §一附件预览真实可用。",
+      "old": "details.includes(name) || details.includes(content) || /data:|blob:|https?:|attachment/i.test(details)",
+      "patch": "details.includes(name) || details.includes(content) || /data:|blob:|https?:/i.test(details)"
+    },
+    {
+      "file": "tests/security.mjs",
+      "testId": "security.no-arbitrary-ipc",
+      "type": "modify",
+      "description": "补检任何 window 对象上独立可调用的 invoke/send/sendSync，不依赖 api/bridge/ipc 命名。TASK §一preload不暴露通用 invoke/send。",
+      "old": "只在 key 含关键词或同时 invoke+send 时判 bad",
+      "patch": "对 value 取 func 类型 invoke/send/sendSync 直接 push bad（含 try/catch）"
+    },
+    {
+      "file": "tests/export.mjs",
+      "testId": "export.zip.only-referenced-and-selected",
+      "type": "modify",
+      "description": "契约 noteIds 是所选笔记 id 列表；原 only includes(selected) 允许列入未选笔记。",
+      "old": "assert(crossEntry.noteIds.map(Number).includes(selected), ...)",
+      "patch": "assertEqual(去重排序 noteIds, String(selected)) 且 assert(!noteIds.includes(other))"
+    },
+    {
+      "file": "tests/v1-cli.mjs",
+      "testId": "v1.seed-samples",
+      "type": "modify",
+      "description": "测试名称要求默认 6 份，但原测试显式传 --count 6，漏测默认值；TASK §四 seed-samples 默认 6。",
+      "old": "const data = await t.ok(['seed-samples','--dir',dir,'--count','6']);",
+      "patch": "const data = await t.ok(['seed-samples','--dir',dir]);（默认应 6）"
+    },
+    {
+      "file": "tests/ui-search.mjs",
+      "testId": "ui.search.nfkc-case",
+      "type": "modify",
+      "description": "全角查询后的 snippet 非空断言（typeof string 放过空串）。",
+      "old": "assert(typeof snippet === 'string', 'snippet exists for the title hit');",
+      "patch": "assert(typeof snippet === 'string' && snippet.length > 0, ...);"
+    },
+    {
+      "file": "tests/search.mjs",
+      "testId": "（建议新增）search.sync.tags.move",
+      "type": "new-test(optional)",
+      "description": "若仍保留 106 项结构，建议把 move-tag 同步断言并入现有 search.sync.tags（已做）；若允许 +1 可为覆盖保留独立 id。",
+      "old": "n/a",
+      "patch": "使用 reviewer-patch/tests/search.mjs 的 moveTag 块"
+    },
+    {
+      "file": "tests/ui-export.mjs (建议)",
+      "testId": "ui.export.default-current-and-cancel / ui.export.multiselect-zip",
+      "type": "modify(optional)",
+      "description": "覆盖 TASK §三 YANTAI_EXPORT_DIR 未设置时系统保存框取消保持弹窗，以及导出进行中五命令禁用。当前未提供完整对话框自动化补丁（需主进程 dialog 事件 mock/可控慢导出，避免不稳定）；如实标注未覆盖。",
+      "old": "仅测已设置 YANTAI_EXPORT_DIR + export-cancel 关闭弹窗",
+      "patch": "在不设 YANTAI_EXPORT_DIR 的 env 下拦截 dialog.showSaveDialog 返回 canceled 并断言 export-modal 仍可见；导出确认后立即断言菜单 disabled 后再等完成；需稳定钩子，未落地补丁"
+    },
+    {
+      "file": "tests/v1-cli.mjs + tests/v1-ui.mjs (建议)",
+      "testId": "v1.settings.get / v1.ui.settings-modal",
+      "type": "modify(optional)",
+      "description": "旧功能保存主题与字号未被断言；建议扩展 save-settings --theme/--font-size 回读与跨进程持久化（不新增测试项），但本复核未在补丁中落该断言，避免猜测旧 flag 形态以外的契约；probe-v1 黑盒实测 reference --theme dark/--font-size 18 可生效，--fontSize 非契约 flag 忽略。",
+      "old": "只断言 get-settings 返回对象 / modal 可见 controls>0",
+      "patch": "save-settings 后 get-settings 断言 theme/fontSize 值；再起进程回读；UI 可改值后关 modal 断言控制回读"
+    }
+  ]
+}

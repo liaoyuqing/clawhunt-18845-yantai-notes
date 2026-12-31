@@ -50,10 +50,32 @@ export function indexNote(db: Db, noteId: number): void {
 }
 
 export function rebuildSearchIndex(db: Db): { indexed: number } {
+  // Performance (10k-note corpus): populate search_source without the per-row FTS
+  // triggers, then rebuild the FTS index in one pass.
   db.exec('DELETE FROM search_source;');
-  db.exec("INSERT INTO search_fts(search_fts) VALUES ('rebuild');");
+  db.exec('DROP TRIGGER IF EXISTS search_source_ai;');
+  db.exec('DROP TRIGGER IF EXISTS search_source_ad;');
+  db.exec('DROP TRIGGER IF EXISTS search_source_au;');
   const ids = (db.prepare('SELECT id FROM notes ORDER BY id').all() as Array<{ id: number }>).map((r) => Number(r.id));
-  for (const id of ids) indexNote(db, id);
+  const insert = db.prepare('INSERT INTO search_source(note_id, title, body, tags) VALUES (?, ?, ?, ?)');
+  const noteStmt = db.prepare('SELECT title, body FROM notes WHERE id = ?');
+  const tagStmt = db.prepare('SELECT t.path FROM tags t JOIN note_tags nt ON nt.tag_id = t.id WHERE nt.note_id = ? ORDER BY t.path');
+  for (const id of ids) {
+    const note = noteStmt.get(id) as { title: string; body: string } | undefined; if (!note) continue;
+    const tagRows = tagStmt.all(id) as Array<{ path: string }>;
+    insert.run(id, fieldTokens(note.title), fieldTokens(note.body), tagRows.map((r) => fieldTokens(r.path)).join(' '));
+  }
+  db.exec("INSERT INTO search_fts(search_fts) VALUES ('rebuild');");
+  db.exec(`CREATE TRIGGER IF NOT EXISTS search_source_ai AFTER INSERT ON search_source BEGIN
+    INSERT INTO search_fts(rowid, title, body, tags) VALUES (new.note_id, new.title, new.body, new.tags);
+  END;`);
+  db.exec(`CREATE TRIGGER IF NOT EXISTS search_source_ad AFTER DELETE ON search_source BEGIN
+    INSERT INTO search_fts(search_fts, rowid, title, body, tags) VALUES ('delete', old.note_id, old.title, old.body, old.tags);
+  END;`);
+  db.exec(`CREATE TRIGGER IF NOT EXISTS search_source_au AFTER UPDATE ON search_source BEGIN
+    INSERT INTO search_fts(search_fts, rowid, title, body, tags) VALUES ('delete', old.note_id, old.title, old.body, old.tags);
+    INSERT INTO search_fts(rowid, title, body, tags) VALUES (new.note_id, new.title, new.body, new.tags);
+  END;`);
   return { indexed: ids.length };
 }
 
@@ -63,7 +85,8 @@ export function searchIndexTerms(db: Db, query: string): IndexedHit[] {
   const match = terms.map((term) => `"${term.replace(/"/g, '""')}"`).join(' AND ');
   const rows = db.prepare('SELECT rowid AS note_id, bm25(search_fts, 6.0, 1.0, 2.5) AS rank FROM search_fts WHERE search_fts MATCH ?').all(match) as Array<{ note_id: number; rank: number }>;
   if (rows.length === 0) return [];
-  const normalizedQuery = normalizeSearchText(query).trim().replace(/\s+/g, ' ');
+  // Review F-03: depends only on the deduplicated query-term set (TASK §二变更一3).
+  const normalizedQuery = terms.join(' ');
   const hits: IndexedHit[] = [];
   const metaStmt = db.prepare('SELECT n.updated_at, n.title, n.body, s.title AS t_title, s.body AS t_body, s.tags AS t_tags FROM notes n JOIN search_source s ON s.note_id = n.id WHERE n.id = ?');
   for (const row of rows) {

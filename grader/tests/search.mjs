@@ -2,7 +2,7 @@
 import { assert, assertEqual, listItems, listTotal } from '../lib/common.mjs';
 import {
   seedDb, migrateDb, seedV2, getInfo, getNote, createNote, updateNote, deleteNote, setNoteTags, listNotes,
-  listTags, createTag, search, rebuildSearch, previewBulk, applyBulk, scoreOrderIssues, exportZip,
+  listTags, createTag, search, rebuildSearch, previewBulk, applyBulk, scoreOrderIssues, exportZip, moveTag,
 } from '../lib/helpers.mjs';
 
 const rnd = () => Math.random().toString(36).slice(2, 8);
@@ -50,6 +50,10 @@ export const tests = [
       const blank = await search(t, db, '   \t  ', { limit: 20 });
       assertEqual(idsOf(blank).join(','), idsOf(empty).join(','), 'whitespace query ids');
       assertEqual(blank.total, empty.total, 'whitespace query total');
+      assertEqual(blank.limit, empty.limit, 'whitespace query limit echo');
+      assertEqual(blank.offset, empty.offset, 'whitespace query offset echo');
+      assertEqual(blank.hasMore, empty.hasMore, 'whitespace query hasMore');
+      assertEqual(JSON.stringify(listItems(blank)), JSON.stringify(listItems(empty)), 'whitespace query items must equal empty query items');
       assert(listItems(blank).every((item) => item.score === 0), 'whitespace query scores must be 0');
     },
   },
@@ -94,6 +98,17 @@ export const tests = [
       assert(idsOf(singleRes).includes(single), 'single CJK character query must match a length-1 run');
       const punct = await search(t, db, '知识库！！', { limit: 20 });
       assertEqual(idsOf(punct).join(','), idsOf(hit1).join(','), 'punctuation in query must be ignored');
+      // TASK §二变更一3: identical tokenisation of the query and deduplication of query terms.
+      // Compare against a baseline taken on the SAME corpus state: the two note creations above
+      // changed N and df, so hit1 (captured before them) is not a valid score baseline.
+      const baseline = await search(t, db, '知识库', { limit: 20 });
+      assertEqual(idsOf(baseline).join(','), idsOf(hit1).join(','), 'extra notes must not match 知识库');
+      const dup = await search(t, db, '知识库 知识库', { limit: 20 });
+      assertEqual(idsOf(dup).join(','), idsOf(baseline).join(','), 'duplicated query terms must not change result ids/order');
+      assertEqual(listItems(dup).map((i) => i.score).join(','), listItems(baseline).map((i) => i.score).join(','), 'duplicated query terms must be deduplicated before scoring');
+      const splitQuery = await search(t, db, '知识 知识库', { limit: 20 });
+      assertEqual(idsOf(splitQuery).join(','), idsOf(baseline).join(','), 'query 知识 知识库 tokenises to the same deduplicated term set as 知识库');
+      assertEqual(listItems(splitQuery).map((i) => i.score).join(','), listItems(baseline).map((i) => i.score).join(','), 'same deduplicated terms must yield the same scores');
     },
   },
   {
@@ -305,6 +320,12 @@ export const tests = [
       assert(idsOf(res).includes(id), 'renamed tag must be searchable');
       const moved = await search(t, db, '同步标签换', { limit: 50 });
       assert(idsOf(moved).includes(id), 'tag association must survive bulk rename');
+      const moveParent = await createTag(t, db, { name: '移动同步父' });
+      await moveTag(t, db, newTag.id, moveParent.id);
+      const afterMove = await search(t, db, '同步标签换', { limit: 50 });
+      assert(idsOf(afterMove).includes(id), 'tag name index and note association must survive move-tag');
+      const movedTag = (await listTags(t, db)).find((tag) => Number(tag.id) === Number(newTag.id));
+      assertEqual(movedTag.path, '移动同步父/同步标签换', 'move-tag updates the tag path');
     },
   },
   {
@@ -342,6 +363,14 @@ export const tests = [
       await seedDb(t, db, { notes: 10000, tags: 18, attachments: 30, seed: 18845 });
       await migrateDb(t, db, { backupDir: t.backupDir });
       const indexMs = Date.now() - t0;
+      // TASK §五: the benchmark corpus is ~200 CJK chars per note with 3 tags.
+      // Seed currently exposes no shape flags, so verify the fixture before trusting the timings.
+      for (const sampleId of [1, 95, 500, 9999]) {
+        const sample = await getNote(t, db, sampleId);
+        const cjk = (String(sample.body).match(/[\u3400-\u9fff]/g) ?? []).length;
+        assert(cjk >= 160, `performance fixture note ${sampleId} must be ~200 CJK chars, got ${cjk}`);
+        assertEqual((sample.tags ?? []).length, 3, `performance fixture note ${sampleId} must carry 3 tags`);
+      }
       const q0 = Date.now();
       const res = await search(t, db, '数据', { limit: 20, offset: 0 });
       const queryMs = Date.now() - q0;

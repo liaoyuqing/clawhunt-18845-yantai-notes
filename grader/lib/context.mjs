@@ -72,7 +72,7 @@ export function createTestCtx(run, test) {
       const strict = opts.strictStderr !== false;
       const parsedStderr = parseJsonLoose(result.stderr);
       const parsedStdout = parseJsonLoose(result.stdout);
-      const json = strict ? (parsedStderr ?? parsedStdout) : (parsedStderr ?? parsedStdout);
+      const json = parsedStderr ?? (strict ? null : parsedStdout);
       if (result.code === 0) {
         throw new TestFailure(`expected CLI to fail but exit code was 0 for ${args.join(' ')}: ${truncate(result.stdout, 500)}`);
       }

@@ -1,0 +1,1156 @@
+{
+  "generatedAt": "2026-12-31T12:39:38.086Z",
+  "variant": "reference",
+  "workspaceSource": "workspace",
+  "overlays": [
+    "solution\\overlay"
+  ],
+  "node": "v22.22.2",
+  "platform": "win32-x64",
+  "testIds": [
+    "v1.seed.defaults",
+    "v1.info.counts-and-schema",
+    "v1.seed.nonempty-error",
+    "v1.notes.get-note",
+    "v1.notes.create-update-delete",
+    "v1.list-notes.legacy-paging",
+    "v1.list-notes.tag-filter",
+    "v1.tags.seed-list",
+    "v1.attachments.import-get",
+    "v1.export-md.single",
+    "v1.settings.get",
+    "v1.cli.error-contract",
+    "v1.seed-samples",
+    "v1.ui.launch-and-title",
+    "v1.ui.edit-save",
+    "v1.ui.create-delete",
+    "v1.ui.tag-filter",
+    "v1.ui.attachment-preview",
+    "v1.ui.settings-modal",
+    "search.empty-query-legacy",
+    "search.whitespace-query-legacy",
+    "search.response-shape",
+    "search.tokenize.cjk-bigram",
+    "search.tokenize.latin-normalize",
+    "search.and-semantics",
+    "search.ranking.title-above-body",
+    "search.matched-fields",
+    "search.filters.notebook-tag-descendants",
+    "search.pagination",
+    "search.persist-across-processes",
+    "search.sync.create-update-delete",
+    "search.sync.tags",
+    "search.rebuild-idempotent",
+    "search.performance",
+    "ui.search.basic-highlight",
+    "ui.search.escape-xss",
+    "ui.search.bigram-fallback",
+    "ui.search.editor-unchanged",
+    "ui.search.empty-restores-list",
+    "ui.search.nfkc-case",
+    "ui.search.and-query",
+    "tags.v1-migrated-flat",
+    "tags.create.tree-and-depth",
+    "tags.create.validation",
+    "tags.move.subtree-and-associations",
+    "tags.move.validation",
+    "tags.list.consistency",
+    "tags.preview.tags-mode",
+    "tags.preview.path-mode",
+    "tags.preview.no-write",
+    "tags.bulk.tags-mode",
+    "tags.bulk.path-mode",
+    "tags.bulk.ancestor-descendant",
+    "tags.bulk.swap",
+    "tags.bulk.conflicts-and-atomic",
+    "tags.bulk.affected-notes-distinct",
+    "tags.filter.descendants-notes",
+    "ui.tags.panel-create",
+    "ui.tags.move",
+    "ui.tags.bulk-preview-apply",
+    "ui.tags.bulk-conflict-disables-apply",
+    "ui.tags.filter-descendants",
+    "export.zip.structure-and-manifest",
+    "export.zip.markdown-format",
+    "export.zip.attachment-links-encoding",
+    "export.zip.reuse-same-content",
+    "export.zip.collision-disambiguation",
+    "export.zip.missing-attachment",
+    "export.zip.only-referenced-and-selected",
+    "export.zip.manifest-deterministic",
+    "export.zip.readonly-source",
+    "export.zip.multiple-notes",
+    "export.zip.requires-note",
+    "export.zip.note-not-found",
+    "ui.export.default-current-and-cancel",
+    "ui.export.multiselect-zip",
+    "migrate.status.v1-no-write",
+    "migrate.status.v2",
+    "migrate.backup.valid-v1",
+    "migrate.success-and-tags",
+    "migrate.data-preserved",
+    "migrate.index-built",
+    "migrate.idempotent",
+    "migrate.fault.before-commit",
+    "migrate.fault.after-tags",
+    "migrate.fault.after-attachments",
+    "migrate.fault.after-index",
+    "migrate.fault.recovery-rerun",
+    "migrate.fault.message-and-backup",
+    "migrate.samples.all",
+    "ui.migrate.v1-auto-banner",
+    "ui.migrate.new-db-seed",
+    "ui.migrate.failure-hint",
+    "menu.structure-and-labels",
+    "menu.accelerators",
+    "menu.default-enabled",
+    "menu.disabled-on-search-focus",
+    "menu.disabled-on-modals",
+    "menu.shortcuts-basic",
+    "menu.shortcut-save",
+    "menu.blocked-in-search",
+    "menu.click-invokes-commands",
+    "security.window-title",
+    "security.webpreferences",
+    "security.no-node-globals",
+    "security.no-arbitrary-ipc"
+  ],
+  "infraError": null,
+  "expectation": "pass",
+  "expectationMet": true,
+  "result": {
+    "variant": "reference",
+    "startedAt": "2026-12-31T12:39:44.127Z",
+    "durationMs": 396661,
+    "summary": {
+      "total": 106,
+      "pass": 106,
+      "fail": 0,
+      "legacy": {
+        "total": 23,
+        "pass": 23,
+        "fail": 0
+      },
+      "change": {
+        "total": 83,
+        "pass": 83,
+        "fail": 0
+      },
+      "byCategory": {
+        "v1": {
+          "total": 19,
+          "pass": 19,
+          "fail": 0
+        },
+        "search": {
+          "total": 15,
+          "pass": 15,
+          "fail": 0
+        },
+        "ui-search": {
+          "total": 7,
+          "pass": 7,
+          "fail": 0
+        },
+        "tags": {
+          "total": 16,
+          "pass": 16,
+          "fail": 0
+        },
+        "ui-tags": {
+          "total": 5,
+          "pass": 5,
+          "fail": 0
+        },
+        "export": {
+          "total": 12,
+          "pass": 12,
+          "fail": 0
+        },
+        "ui-export": {
+          "total": 2,
+          "pass": 2,
+          "fail": 0
+        },
+        "migration": {
+          "total": 14,
+          "pass": 14,
+          "fail": 0
+        },
+        "ui-migration": {
+          "total": 3,
+          "pass": 3,
+          "fail": 0
+        },
+        "menu": {
+          "total": 9,
+          "pass": 9,
+          "fail": 0
+        },
+        "security": {
+          "total": 4,
+          "pass": 4,
+          "fail": 0
+        }
+      },
+      "failedIds": []
+    },
+    "tests": [
+      {
+        "id": "v1.seed.defaults",
+        "name": "默认 seed 生成确定性的 v1 库（3 笔记本 / 120 笔记 / 18 标签 / 30 附件）",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 1209
+      },
+      {
+        "id": "v1.info.counts-and-schema",
+        "name": "info 返回 v1 的计数与 schema 版本",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 2098
+      },
+      {
+        "id": "v1.seed.nonempty-error",
+        "name": "对非空库再次 seed 必须失败且不改动数据",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 4299
+      },
+      {
+        "id": "v1.notes.get-note",
+        "name": "get-note 返回种子中的关键样例与附件",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 6488
+      },
+      {
+        "id": "v1.notes.create-update-delete",
+        "name": "新建/更新/设置标签/删除笔记的旧行为",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 17271
+      },
+      {
+        "id": "v1.list-notes.legacy-paging",
+        "name": "list-notes 旧列表形态的 limit/offset 与排序",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 5549
+      },
+      {
+        "id": "v1.list-notes.tag-filter",
+        "name": "list-notes 按扁平标签筛选与 noteCount 一致",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 9326
+      },
+      {
+        "id": "v1.tags.seed-list",
+        "name": "list-tags 返回 18 个旧标签且稳定排序",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 4249
+      },
+      {
+        "id": "v1.attachments.import-get",
+        "name": "import-attachment 与 get-note 附件内容往返",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 5039
+      },
+      {
+        "id": "v1.export-md.single",
+        "name": "export-md 单篇导出保持旧行为与字面量正文",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 4509
+      },
+      {
+        "id": "v1.settings.get",
+        "name": "get-settings / save-settings 读写主题与字号并跨进程持久",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 8210
+      },
+      {
+        "id": "v1.cli.error-contract",
+        "name": "CLI 失败时 stderr JSON、非零退出与常见错误码",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 5708
+      },
+      {
+        "id": "v1.seed-samples",
+        "name": "seed-samples 默认生成 6 份不同的 v1 小样本",
+        "category": "v1",
+        "legacy": true,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 13650
+      },
+      {
+        "id": "v1.ui.launch-and-title",
+        "name": "真实 Electron 窗口启动、固定标题与旧笔记列表",
+        "category": "v1",
+        "legacy": true,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 4765
+      },
+      {
+        "id": "v1.ui.edit-save",
+        "name": "Electron 中打开笔记、编辑正文并保存到数据库",
+        "category": "v1",
+        "legacy": true,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 7557
+      },
+      {
+        "id": "v1.ui.create-delete",
+        "name": "Electron 中新建笔记、保存、搜索并删除",
+        "category": "v1",
+        "legacy": true,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 7993
+      },
+      {
+        "id": "v1.ui.tag-filter",
+        "name": "Electron 标签面板按旧标签筛选笔记",
+        "category": "v1",
+        "legacy": true,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 6005
+      },
+      {
+        "id": "v1.ui.attachment-preview",
+        "name": "Electron attachment-preview-<id> 预览导入的附件",
+        "category": "v1",
+        "legacy": true,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 6686
+      },
+      {
+        "id": "v1.ui.settings-modal",
+        "name": "Electron 设置弹窗可打开、修改主题与字号并保存生效，重新打开仍持久",
+        "category": "v1",
+        "legacy": true,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 12457
+      },
+      {
+        "id": "search.empty-query-legacy",
+        "name": "空 query 复用旧列表形态与排序，分页 total/hasMore 正确",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 5216
+      },
+      {
+        "id": "search.whitespace-query-legacy",
+        "name": "只含空白的 query 与空 query 完全一致",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 4353
+      },
+      {
+        "id": "search.response-shape",
+        "name": "search 响应字段、score、matchedFields 与 snippet 约定",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 3271
+      },
+      {
+        "id": "search.tokenize.cjk-bigram",
+        "name": "中文连续片段切成相邻双字词，单字保留，标点忽略",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 11826
+      },
+      {
+        "id": "search.tokenize.latin-normalize",
+        "name": "NFKC、小写与拉丁/数字串切词",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 10102
+      },
+      {
+        "id": "search.and-semantics",
+        "name": "多词查询是 AND，词可分布在标题与正文",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 6036
+      },
+      {
+        "id": "search.ranking.title-above-body",
+        "name": "标题命中相关度高于仅正文命中（同长度同词频）",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 6012
+      },
+      {
+        "id": "search.matched-fields",
+        "name": "matchedFields 区分 title / body / tag，标签字段可独立命中",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 8665
+      },
+      {
+        "id": "search.filters.notebook-tag-descendants",
+        "name": "笔记本/标签筛选可叠加，标签筛选包含全部后代",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 22772
+      },
+      {
+        "id": "search.pagination",
+        "name": "search 分页 limit/offset 稳定、无重复、hasMore 与 total 正确",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 13639
+      },
+      {
+        "id": "search.persist-across-processes",
+        "name": "索引跨进程/重启持久化，无需每次重建",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 8221
+      },
+      {
+        "id": "search.sync.create-update-delete",
+        "name": "新建/改标题/改正文/删除在同一流程内同步索引",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 15713
+      },
+      {
+        "id": "search.sync.tags",
+        "name": "设置标签、批量改名/移动后标签索引与查询同步",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 23437
+      },
+      {
+        "id": "search.rebuild-idempotent",
+        "name": "rebuild-search 清空重建，结果与计数幂等",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 10665
+      },
+      {
+        "id": "search.performance",
+        "name": "10,000 条笔记的建库/索引、重启查询与增量保存耗时在宽松上限内",
+        "category": "search",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 22392
+      },
+      {
+        "id": "ui.search.basic-highlight",
+        "name": "结果卡片使用 search-result-title/snippet 与 mark[data-testid=search-hit] 高亮原始文字",
+        "category": "ui-search",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 4839
+      },
+      {
+        "id": "ui.search.escape-xss",
+        "name": "高亮按纯文本转义，<script> 字面量不执行也不注入 DOM",
+        "category": "ui-search",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 4881
+      },
+      {
+        "id": "ui.search.bigram-fallback",
+        "name": "查询片段未连续出现时退回高亮命中的双字词",
+        "category": "ui-search",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 4662
+      },
+      {
+        "id": "ui.search.editor-unchanged",
+        "name": "高亮不改编辑区 Markdown 原文，打开笔记后 note-body 与数据库逐字符一致",
+        "category": "ui-search",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 5763
+      },
+      {
+        "id": "ui.search.empty-restores-list",
+        "name": "清空搜索恢复未过滤旧列表，search-hit 消失",
+        "category": "ui-search",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 5627
+      },
+      {
+        "id": "ui.search.nfkc-case",
+        "name": "查询做 NFKC 与大小写归一，高亮仍显示原始文字",
+        "category": "ui-search",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 4559
+      },
+      {
+        "id": "ui.search.and-query",
+        "name": "多词 AND 查询与无结果状态（Electron UI）",
+        "category": "ui-search",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 4184
+      },
+      {
+        "id": "tags.v1-migrated-flat",
+        "name": "v1 扁平标签无损迁为根级树（depth 0、parentId 空、path=name）",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 3740
+      },
+      {
+        "id": "tags.create.tree-and-depth",
+        "name": "新建根/子标签生成 path 与 depth，最多 4 层（depth 0..3）",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 12773
+      },
+      {
+        "id": "tags.create.validation",
+        "name": "标签名校验（空、斜杠、80 字符、去空白、同层唯一、父级不存在）",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 18597
+      },
+      {
+        "id": "tags.move.subtree-and-associations",
+        "name": "move-tag 调整父级后自己与全部后代的 path/depth 一起更新，关联不丢",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 18567
+      },
+      {
+        "id": "tags.move.validation",
+        "name": "move-tag 拒绝循环、超深、冲突、不存在的父级且不改库",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 28533
+      },
+      {
+        "id": "tags.list.consistency",
+        "name": "list-tags 字段一致：path/depth/parentId 与稳定排序",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 15309
+      },
+      {
+        "id": "tags.preview.tags-mode",
+        "name": "预览（所选标签模式）统计受影响笔记数、fromPath/toPath 与冲突，且 applied:false",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 13512
+      },
+      {
+        "id": "tags.preview.path-mode",
+        "name": "预览（路径前缀模式）解析 fromPath 并列出后代变化与 TAG_NOT_FOUND",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 18169
+      },
+      {
+        "id": "tags.preview.no-write",
+        "name": "预览不得写库（标签、笔记、数据库文件均不变）",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 14724
+      },
+      {
+        "id": "tags.bulk.tags-mode",
+        "name": "批量重命名（所选标签模式）在单事务内应用并同步后代路径",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 17860
+      },
+      {
+        "id": "tags.bulk.path-mode",
+        "name": "批量重命名（路径前缀模式）应用并更新后代与关联",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 14564
+      },
+      {
+        "id": "tags.bulk.ancestor-descendant",
+        "name": "同时选中祖先与后代时最终路径一起重算（两种输入顺序）",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 17294
+      },
+      {
+        "id": "tags.bulk.swap",
+        "name": "交换两个同级标签名称在最终无重名时可通过",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 17809
+      },
+      {
+        "id": "tags.bulk.conflicts-and-atomic",
+        "name": "批量重命名冲突（最终重名/已有/非法/不存在）整批不改并列冲突",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 29626
+      },
+      {
+        "id": "tags.bulk.affected-notes-distinct",
+        "name": "affectedNotes/noteIds 按 distinct 笔记计数（含全部后代）",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 18303
+      },
+      {
+        "id": "tags.filter.descendants-notes",
+        "name": "按标签筛选笔记包含全部后代（list-notes --tag）",
+        "category": "tags",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 15810
+      },
+      {
+        "id": "ui.tags.panel-create",
+        "name": "标签面板钩子完整，可通过 UI 新建子标签",
+        "category": "ui-tags",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 5390
+      },
+      {
+        "id": "ui.tags.move",
+        "name": "移动标签弹窗确认后更新父子关系与 path",
+        "category": "ui-tags",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 6871
+      },
+      {
+        "id": "ui.tags.bulk-preview-apply",
+        "name": "批量重命名弹窗：预览显示受影响笔记数，无冲突时应用并刷新",
+        "category": "ui-tags",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 6951
+      },
+      {
+        "id": "ui.tags.bulk-conflict-disables-apply",
+        "name": "批量重命名冲突时列出冲突、禁用应用按钮且不改库",
+        "category": "ui-tags",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 6461
+      },
+      {
+        "id": "ui.tags.filter-descendants",
+        "name": "标签面板筛选包含后代标签的笔记（Electron UI）",
+        "category": "ui-tags",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 7306
+      },
+      {
+        "id": "export.zip.structure-and-manifest",
+        "name": "ZIP 结构、notes/attachments 命名与 manifest 固定字段",
+        "category": "export",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 9579
+      },
+      {
+        "id": "export.zip.markdown-format",
+        "name": "笔记 Markdown 固定为 # 标题\n\n正文\n 且仅用 LF",
+        "category": "export",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 4542
+      },
+      {
+        "id": "export.zip.attachment-links-encoding",
+        "name": "附件文件名的空格/括号/#/?/% 百分号编码，Markdown 链接同步使用相对路径",
+        "category": "export",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 7570
+      },
+      {
+        "id": "export.zip.reuse-same-content",
+        "name": "不同原始文件名引用相同内容时链接/清单一致（可复用同一文件）",
+        "category": "export",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 6087
+      },
+      {
+        "id": "export.zip.collision-disambiguation",
+        "name": "同名不同内容生成不冲突文件名，且 md 链接指向正确内容",
+        "category": "export",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 7597
+      },
+      {
+        "id": "export.zip.missing-attachment",
+        "name": "缺失附件不丢链：保留 attachment://、导出成功并写入 manifest.missing",
+        "category": "export",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 5029
+      },
+      {
+        "id": "export.zip.only-referenced-and-selected",
+        "name": "仅导出选中笔记与被引用附件（含跨笔记引用、排除未引用附件）",
+        "category": "export",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 10231
+      },
+      {
+        "id": "export.zip.manifest-deterministic",
+        "name": "同一输入重复导出 manifest 与内容稳定，不写时间戳",
+        "category": "export",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 8651
+      },
+      {
+        "id": "export.zip.readonly-source",
+        "name": "导出只读源库：数据库文件、笔记正文、标签与附件记录前后一致",
+        "category": "export",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 14677
+      },
+      {
+        "id": "export.zip.multiple-notes",
+        "name": "export-zip --notes 多选导出",
+        "category": "export",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 9851
+      },
+      {
+        "id": "export.zip.requires-note",
+        "name": "export-zip 没有任何选中笔记时报错",
+        "category": "export",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 3640
+      },
+      {
+        "id": "export.zip.note-not-found",
+        "name": "export-zip 选中不存在的笔记返回 NOTE_NOT_FOUND",
+        "category": "export",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 3457
+      },
+      {
+        "id": "ui.export.default-current-and-cancel",
+        "name": "导出弹窗默认勾选当前笔记，取消关闭弹窗且不写文件",
+        "category": "ui-export",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 5185
+      },
+      {
+        "id": "ui.export.multiselect-zip",
+        "name": "导出弹窗多选后确认，直接写入 YANTAI_EXPORT_DIR 的时间戳 .zip",
+        "category": "ui-export",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 6249
+      },
+      {
+        "id": "migrate.status.v1-no-write",
+        "name": "migrate-status 在 v1 返回待办且不写库",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 3637
+      },
+      {
+        "id": "migrate.status.v2",
+        "name": "migrate-status 在 v2 返回 current=2 且 pending 为空",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 2985
+      },
+      {
+        "id": "migrate.backup.valid-v1",
+        "name": "migrate 先生成带时间戳的 .sqlite 备份，备份可打开且 schema=1",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 5176
+      },
+      {
+        "id": "migrate.success-and-tags",
+        "name": "migrate 返回 from/to/applied/items，旧扁平标签迁为根级",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 3857
+      },
+      {
+        "id": "migrate.data-preserved",
+        "name": "迁移保留旧笔记 id/时间/标题/正文/笔记本、标签配对与附件内容",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 17928
+      },
+      {
+        "id": "migrate.index-built",
+        "name": "迁移为已有笔记建立倒排索引，迁移后无需重建即可查询",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 8472
+      },
+      {
+        "id": "migrate.idempotent",
+        "name": "v2 库再次 migrate 返回 applied:false，不改数据、不新建备份",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 14144
+      },
+      {
+        "id": "migrate.fault.before-commit",
+        "name": "故障注入 before-commit：抛出 MIGRATION_FAULT 并完整回滚为 v1",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 18594
+      },
+      {
+        "id": "migrate.fault.after-tags",
+        "name": "故障注入 after-tags：抛出 MIGRATION_FAULT 并完整回滚为 v1",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 18366
+      },
+      {
+        "id": "migrate.fault.after-attachments",
+        "name": "故障注入 after-attachments：抛出 MIGRATION_FAULT 并完整回滚为 v1",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 17948
+      },
+      {
+        "id": "migrate.fault.after-index",
+        "name": "故障注入 after-index：抛出 MIGRATION_FAULT 并完整回滚为 v1",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 16065
+      },
+      {
+        "id": "migrate.fault.recovery-rerun",
+        "name": "故障失败后修复条件重跑可从 v1 正常迁移，旧备份保留",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 13625
+      },
+      {
+        "id": "migrate.fault.message-and-backup",
+        "name": "失败错误信息包含恢复说明与备份位置，备份可正常打开",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 3655
+      },
+      {
+        "id": "migrate.samples.all",
+        "name": "seed-samples 的 6 份不同种子 v1 旧库都能迁移并保真",
+        "category": "migration",
+        "legacy": false,
+        "ui": false,
+        "status": "pass",
+        "durationMs": 21172
+      },
+      {
+        "id": "ui.migrate.v1-auto-banner",
+        "name": "已有 v1 库启动时自动迁移并显示 data-version=2 的 migration-banner",
+        "category": "ui-migration",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 7081
+      },
+      {
+        "id": "ui.migrate.new-db-seed",
+        "name": "新库启动时先按 v1 种子创建再自动迁移到 v2，并显示状态条",
+        "category": "ui-migration",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 6186
+      },
+      {
+        "id": "ui.migrate.failure-hint",
+        "name": "启动迁移失败时不丢数据，界面显示带备份文件名的恢复提示",
+        "category": "ui-migration",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 6411
+      },
+      {
+        "id": "menu.structure-and-labels",
+        "name": "中文原生菜单顶层含 文件/编辑/视图，子项与角色正确",
+        "category": "menu",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 5268
+      },
+      {
+        "id": "menu.accelerators",
+        "name": "五个命令菜单项的加速键与固定 id 一致",
+        "category": "menu",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 5213
+      },
+      {
+        "id": "menu.default-enabled",
+        "name": "无上下文限制时五个命令默认可用",
+        "category": "menu",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 5721
+      },
+      {
+        "id": "menu.disabled-on-search-focus",
+        "name": "焦点在搜索框时四个后台命令菜单与按钮禁用，focusSearch 可用，失焦恢复",
+        "category": "menu",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 6239
+      },
+      {
+        "id": "menu.disabled-on-modals",
+        "name": "设置、导出、批量重命名、移动标签弹窗打开时五个命令菜单与按钮都禁用，关闭后恢复",
+        "category": "menu",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 7891
+      },
+      {
+        "id": "menu.shortcuts-basic",
+        "name": "Ctrl+K 聚焦搜索、Ctrl+Shift+T 切换标签面板、Ctrl+E 打开导出、Ctrl+N 新建（仅一次）",
+        "category": "menu",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 7705
+      },
+      {
+        "id": "menu.shortcut-save",
+        "name": "Ctrl+S 保存当前编辑内容到数据库",
+        "category": "menu",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 6821
+      },
+      {
+        "id": "menu.blocked-in-search",
+        "name": "搜索框聚焦时快捷键与菜单点击都不能执行后台命令",
+        "category": "menu",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 9671
+      },
+      {
+        "id": "menu.click-invokes-commands",
+        "name": "菜单点击与快捷键/按钮走同一命令：新建、聚焦搜索、切换标签面板、导出",
+        "category": "menu",
+        "legacy": false,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 7475
+      },
+      {
+        "id": "security.window-title",
+        "name": "窗口标题固定为「砚台 · 离线知识库」",
+        "category": "security",
+        "legacy": true,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 4472
+      },
+      {
+        "id": "security.webpreferences",
+        "name": "BrowserWindow 启用 contextIsolation 且禁用 nodeIntegration",
+        "category": "security",
+        "legacy": true,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 4092
+      },
+      {
+        "id": "security.no-node-globals",
+        "name": "渲染层不暴露 require/process/Buffer/module",
+        "category": "security",
+        "legacy": true,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 4102
+      },
+      {
+        "id": "security.no-arbitrary-ipc",
+        "name": "preload 不暴露通用 invoke/send 或任意 IPC 通道",
+        "category": "security",
+        "legacy": true,
+        "ui": true,
+        "status": "pass",
+        "durationMs": 4078
+      }
+    ],
+    "infraError": null
+  }
+}

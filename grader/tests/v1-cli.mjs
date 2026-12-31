@@ -261,13 +261,31 @@ export const tests = [
   },
   {
     id: 'v1.settings.get',
-    name: 'get-settings 继续可用',
+    name: 'get-settings / save-settings 读写主题与字号并跨进程持久',
     category: 'v1',
     legacy: true,
     async run(t) {
       await seedDb(t, t.dbPath);
       const settings = await t.ok(['get-settings', '--db', t.dbPath]);
       assert(settings && typeof settings === 'object' && !Array.isArray(settings), 'get-settings must return an object');
+      assert(['light', 'dark'].includes(settings.theme), `default theme must be light/dark, got ${JSON.stringify(settings.theme)}`);
+      assert(Number.isFinite(Number(settings.fontSize)), 'default fontSize must be numeric');
+      // Legacy v1 settings: save-settings persists theme + font-size, readable by a fresh process.
+      const saved = await t.ok(['save-settings', '--db', t.dbPath, '--theme', 'dark', '--font-size', '18']);
+      assertEqual(saved.theme, 'dark', 'save-settings theme');
+      assertEqual(Number(saved.fontSize), 18, 'save-settings fontSize');
+      const reread = await t.ok(['get-settings', '--db', t.dbPath]);
+      assertEqual(reread.theme, 'dark', 'get-settings theme after save (fresh process)');
+      assertEqual(Number(reread.fontSize), 18, 'get-settings fontSize after save (fresh process)');
+      // Invalid values must be rejected, not silently persisted.
+      const bad = await t.err(['save-settings', '--db', t.dbPath, '--theme', 'neon']);
+      assert(bad.error.code && bad.error.code.length > 0, 'invalid theme must yield an error code');
+      assertEqual((await t.ok(['get-settings', '--db', t.dbPath])).theme, 'dark', 'invalid save must not change stored theme');
+      // Revert to light + 15 and confirm persistence again.
+      await t.ok(['save-settings', '--db', t.dbPath, '--theme', 'light', '--font-size', '15']);
+      const reverted = await t.ok(['get-settings', '--db', t.dbPath]);
+      assertEqual(reverted.theme, 'light', 'reverted theme');
+      assertEqual(Number(reverted.fontSize), 15, 'reverted fontSize');
     },
   },
   {
@@ -294,7 +312,7 @@ export const tests = [
     legacy: true,
     async run(t) {
       const dir = path.join(t.workDir, 'samples');
-      const data = await t.ok(['seed-samples', '--dir', dir, '--count', '6']);
+      const data = await t.ok(['seed-samples', '--dir', dir]);
       assert(Array.isArray(data.samples), 'seed-samples must return samples[]');
       assertEqual(data.samples.length, 6, 'sample count');
       const titles = new Set();

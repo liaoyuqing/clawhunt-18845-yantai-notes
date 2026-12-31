@@ -189,7 +189,7 @@ export const tests = [
         const fullMarks = await markTexts(page, `[data-testid="note-item-2"] ${RESULT_TITLE}`);
         assert(fullMarks.some((m) => m.text === 'Electron'), 'full-width query must still highlight the original Electron text');
         const snippet = await page.locator(`[data-testid="note-item-2"] ${RESULT_SNIPPET}`).first().textContent();
-        assert(typeof snippet === 'string', 'snippet exists for the title hit');
+        assert(typeof snippet === 'string' && snippet.length > 0, 'snippet exists and is non-empty for the title hit');
       });
     },
   },

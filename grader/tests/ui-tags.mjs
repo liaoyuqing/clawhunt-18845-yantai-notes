@@ -118,7 +118,7 @@ export const tests = [
         await page.locator('[data-testid="bulk-preview-button"]').first().click();
         await t.waitFor(async () => {
           const text = await page.locator('[data-testid="bulk-affected"]').first().innerText().catch(() => '');
-          return /2/.test(text);
+          return /(?:^|\D)2(?:\D|$)/.test(text);
         }, { timeout: 10000, label: 'bulk-affected shows 2 affected notes' });
         await t.waitFor(async () => !(await isDisabled(apply)), { timeout: 10000, label: 'bulk-apply becomes enabled after conflict-free preview' });
         const conflictText = await page.locator('[data-testid="bulk-conflicts"]').first().innerText().catch(() => '');
